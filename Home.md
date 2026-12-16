@@ -1,1 +1,46 @@
-Welcome to the switch2-remote wiki!
+<p align="center"><img src="https://raw.githubusercontent.com/seungwook0417/switch2-remote/main/docs/images/wiki/hero.svg" alt="A Switch 2 in its dock sends HDMI to a small Linux box, which streams WebRTC video to a phone. Pressing A on the phone's on-screen controller goes back over Bluetooth to the Switch, and the game on the phone reacts." width="100%"></p>
+
+**English** · [한국어](Home-ko)
+
+switch2-remote lets you play a Nintendo Switch 2 from a browser on your phone, tablet, or PC. A small always-on Linux box sits next to the dock. It captures the HDMI picture, streams it to the browser over WebRTC, and connects to the Switch as a Bluetooth controller.
+
+Nothing is installed on the Switch. It runs on a stock Switch 2 with official firmware: video comes from the HDMI output through a capture card, and input arrives as an ordinary Bluetooth controller.
+
+## Features
+
+- **Low-latency video.** 1080p60 with audio, encoded with Intel VAAPI H.264 and Opus and played over WebRTC. On our own wired LAN setup the app measures about 10 ms of video delay and about 1 ms of input delay to the server ([how these are measured](https://github.com/seungwook0417/switch2-remote/blob/main/docs/latency.md)).
+- **A Bluetooth controller with no receiver.** The server emulates a Pro Controller or a sideways Joy-Con L/R with [NXBT](https://github.com/Brikwerk/nxbt). Up to 4 seats, one Bluetooth adapter per seat (experimental).
+- **A physical gamepad, the on-screen touch controller, or the keyboard.** Input goes over a WebRTC DataChannel (UDP) and falls back to a WebSocket by itself.
+- **Rumble and motion.** HD Rumble is passed on to gamepads and phones, shake has a button on every input, and tilt control uses the phone's sensors.
+- **A web app.** Fullscreen PWA in English and Korean. Nothing to install on the client; settings are kept in the browser.
+- **Made for poor networks.** It reconnects by itself, shows a mark when the network is unstable, and has a Controller Only mode that receives no video. Auto quality lowers the preset when packets are lost.
+- **Wake the Switch 2 from the page**, after a one-time registration with one of your Switch 2 controllers.
+- **Links for friends.** With an access token set, give a friend a link that only watches or one that plays a single seat. The server enforces both.
+- **Diagnostics.** One screen shows the capture device, Bluetooth, Switch connection, encoder, stream, input path, and delay, each marked OK, Check, or Fail.
+
+> **Note:** Auto quality, Wake Switch, links for friends, Diagnostics, button remapping, and the STUN/TURN settings for playing away from home are on `main` and listed under *Unreleased* in the [changelog](https://github.com/seungwook0417/switch2-remote/blob/main/CHANGELOG.md). The v0.3.0 images do not have them yet. To use them now, [build from source](Installation#build-from-source).
+
+## Screens
+
+| Playing on a phone | Settings |
+|---|---|
+| <img src="https://raw.githubusercontent.com/seungwook0417/switch2-remote/main/docs/images/play-phone-landscape.webp" alt="The Switch 2 HOME menu streamed to a phone in landscape, with the on-screen controller over the picture" width="420"> | <img src="https://raw.githubusercontent.com/seungwook0417/switch2-remote/main/docs/images/settings-home.webp" alt="Settings home in two columns: quick settings on the left, sections with their current values on the right" width="420"> |
+| **Stats overlay** | **Diagnostics** |
+| <img src="https://raw.githubusercontent.com/seungwook0417/switch2-remote/main/docs/images/stats-overlay.webp" alt="Stats overlay at the top left with resolution, frame rate, bitrate, delays, packet loss, and input round-trip time" width="420"> | <img src="https://raw.githubusercontent.com/seungwook0417/switch2-remote/main/docs/images/wiki/diagnostics.webp" alt="Diagnostics screen on a phone in portrait: every line marked OK, from capture device to version, with video delay and input delay in milliseconds" width="200"> |
+
+## How it works
+
+<p align="center"><img src="https://raw.githubusercontent.com/seungwook0417/switch2-remote/main/docs/images/wiki/architecture.svg" alt="Video path: Switch 2 HDMI to a capture card, the encoder container, mediamtx, and WebRTC to the browser. Input path: the browser sends input over a UDP DataChannel or WebSocket to the nxbt container, which reaches the Switch as a Bluetooth controller. Rumble goes the other way." width="100%"></p>
+
+One `compose.yml` runs three containers. `encoder` captures and encodes with ffmpeg, `mediamtx` serves the video over WebRTC (WHEP), and `nxbt` serves the web app, bridges input, and acts as the Bluetooth controller. Services, NXBT patches, and the file layout are in [Architecture](https://github.com/seungwook0417/switch2-remote/blob/main/docs/architecture.md).
+
+## Where to go next
+
+- **[Installation](Installation):** what you need, setting up with the prebuilt images, first pairing, HTTPS and remote access, install problems.
+- **[User Guide](User-Guide):** every screen and setting, controllers, rumble and motion, Wake Switch, links for friends, common setups, shortcuts, FAQ.
+- In the repository: [Configuration](https://github.com/seungwook0417/switch2-remote/blob/main/docs/configuration.md) (environment variables, volumes, ports), [Troubleshooting](https://github.com/seungwook0417/switch2-remote/blob/main/docs/troubleshooting.md), [Measuring latency](https://github.com/seungwook0417/switch2-remote/blob/main/docs/latency.md), [Changelog](https://github.com/seungwook0417/switch2-remote/blob/main/CHANGELOG.md).
+- Found a bug? Copy the text from **Settings → Diagnostics** into a [bug report](https://github.com/seungwook0417/switch2-remote/issues/new/choose).
+
+---
+
+MIT license, except `nxbt/hd_rumble.py` (GPL-2.0-only), see the [README](https://github.com/seungwook0417/switch2-remote#license-and-credits). Nintendo Switch, Joy-Con, and Pro Controller are trademarks of Nintendo. This project is not affiliated with, endorsed by, or sponsored by Nintendo.
