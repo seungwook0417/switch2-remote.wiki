@@ -154,7 +154,14 @@ To also play from the Moonlight app, remove the `#` in front of `COMPOSE_PROFILE
 
 ## Update
 
-For the prebuilt images, download the compose file of the new version and run `docker compose up -d` again. The image tag is pinned to the release (for example `0.5.0`), never `latest`. Keep your `.env`. For a source checkout, `git pull` and run the build command above again.
+For the prebuilt images, download only the compose file of the new version and run `docker compose up -d` again:
+
+```sh
+curl -fsSL -o compose.yml https://raw.githubusercontent.com/seungwook0417/switch2-remote/<new tag>/compose.image.yml
+docker compose up -d
+```
+
+The image tag is pinned to the release (for example `0.5.0`), never `latest`. Do not download `.env` again: that would overwrite your settings. The compose file needs Docker Compose 2.23.1 or newer (check with `docker compose version`). For a source checkout, `git pull` and run the build command above again.
 
 The Switch address and the settings are kept in the `bt` and `config` volumes, so an update does not need pairing again. Do not run `docker compose down -v`: it deletes those volumes.
 

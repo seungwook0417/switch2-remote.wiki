@@ -154,7 +154,14 @@ Moonlight 앱으로도 플레이하려면 `.env`에서 `COMPOSE_PROFILES=moonlig
 
 ## 업데이트
 
-미리 빌드한 이미지는 새 버전의 compose 파일을 받아 `docker compose up -d`를 다시 실행합니다. 이미지 태그는 릴리즈 번호(예: `0.5.0`)로 고정돼 있고 `latest`는 쓰지 않습니다. `.env`는 그대로 둡니다. 소스로 받았다면 `git pull` 뒤 위의 빌드 명령을 다시 실행합니다.
+미리 빌드한 이미지는 새 버전의 compose 파일만 받아 `docker compose up -d`를 다시 실행합니다.
+
+```sh
+curl -fsSL -o compose.yml https://raw.githubusercontent.com/seungwook0417/switch2-remote/<새 태그>/compose.image.yml
+docker compose up -d
+```
+
+이미지 태그는 릴리즈 번호(예: `0.5.0`)로 고정돼 있고 `latest`는 쓰지 않습니다. `.env`는 다시 받지 않습니다. 받으면 설정이 덮어써집니다. compose 파일은 Docker Compose 2.23.1 이상이 필요합니다(`docker compose version`으로 확인). 소스로 받았다면 `git pull` 뒤 위의 빌드 명령을 다시 실행합니다.
 
 Switch 주소와 설정은 `bt`, `config` 볼륨에 남으므로 업데이트해도 다시 페어링할 필요가 없습니다. `docker compose down -v`는 이 볼륨을 지우니 쓰지 마세요.
 
