@@ -298,7 +298,9 @@ Switch 2는 등록된 컨트롤러가 보내는 블루투스 LE 신호로 깨어
 
 <img src="https://raw.githubusercontent.com/seungwook0417/switch2-remote/main/docs/images/wiki/fig-seats.ko.svg" alt="서버의 블루투스 어댑터 하나가 Switch의 컨트롤러 하나이고, 최대 네 자리입니다. 기기나 패드마다 다른 자리를 맡을 수 있고, 기기 하나로는 1P–4P 바나 단축키로 자리를 바꿉니다." width="100%">
 
-**패드 여러 개** (v0.6.0부터)
+**패드 여러 개**
+
+> v0.6.0 부터 됩니다(아직 릴리스 전). v0.5.0 에서는 모든 패드가 1P 로 시작하고 **설정 → 자리**에서 직접 고릅니다.
 
 <img src="https://raw.githubusercontent.com/seungwook0417/switch2-remote/main/docs/images/wiki/fig-multipad.ko.svg" alt="패드는 붙는 순서대로 1P, 2P, 3P 를 받습니다. 진동은 그 자리의 패드만 울립니다. 차례 따라가기를 켜면 쉬고 있는 패드 하나가 울리는 자리로 넘어갑니다." width="100%">
 

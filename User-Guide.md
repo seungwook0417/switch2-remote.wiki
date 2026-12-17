@@ -298,7 +298,9 @@ Changing the type restarts that seat waiting for registration: open **Change Gri
 
 <img src="https://raw.githubusercontent.com/seungwook0417/switch2-remote/main/docs/images/wiki/fig-seats.svg" alt="Each Bluetooth adapter on the server is one controller on the Switch, up to four seats. Each device or gamepad can drive a different seat; one device can switch seats with the 1P to 4P bar or a shortcut." width="100%">
 
-**Several gamepads** (from v0.6.0)
+**Several gamepads**
+
+> From v0.6.0, which is not released yet. On v0.5.0 every gamepad starts on 1P and you pick seats in **Settings → Seats**.
 
 <img src="https://raw.githubusercontent.com/seungwook0417/switch2-remote/main/docs/images/wiki/fig-multipad.svg" alt="Gamepads get 1P, 2P and 3P in the order they connect. Rumble goes only to the gamepad on that seat. With Follow the Turn on, one idle gamepad moves to the seat that rumbles." width="100%">
 
