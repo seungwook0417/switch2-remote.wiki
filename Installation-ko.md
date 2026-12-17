@@ -49,28 +49,32 @@ iPad에서 DualSense를 쓰려면 iPadOS 14.5 이상이 필요합니다.
 
 x86-64 이미지가 GitHub Container Registry에 올라가 있어 저장소를 받거나 빌드할 필요가 없습니다.
 
-<img src="https://raw.githubusercontent.com/seungwook0417/switch2-remote/main/docs/images/wiki/fig-install-steps.ko.svg" alt="compose.yml을 받고, 필요하면 .env에 장치를 적고, 환경을 점검하고, 실행하고, Switch에서 페어링한 뒤 8080 포트의 페이지를 엽니다." width="100%">
+<img src="https://raw.githubusercontent.com/seungwook0417/switch2-remote/main/docs/images/wiki/fig-install-steps.ko.svg" alt="compose.yml과 .env를 받고, 필요하면 .env에 장치를 적고, 환경을 점검하고, 실행하고, Switch에서 페어링한 뒤 8080 포트의 페이지를 엽니다." width="100%">
 
-1. **compose 파일 받기.** 빈 폴더에서:
+1. **파일 두 개 받기.** 빈 폴더에 compose 파일과 설정 파일을 받습니다.
 
    ```sh
    mkdir switch2-remote && cd switch2-remote
-   curl -fsSL -o compose.yml https://raw.githubusercontent.com/seungwook0417/switch2-remote/v0.4.0/compose.image.yml
+   curl -fsSL -o compose.yml https://raw.githubusercontent.com/seungwook0417/switch2-remote/v0.5.0/compose.image.yml -o .env https://raw.githubusercontent.com/seungwook0417/switch2-remote/v0.5.0/.env.example
    ```
 
-2. **장치 찾기.** 기본값은 영상 `/dev/video0`, 소리 `hw:CARD=S3,DEV=0`(ShadowCast)입니다. 다르면 목록을 보고
+   **이렇게 보입니다:** 폴더에 `compose.yml`과 `.env`가 있습니다(`ls -a`).
+
+2. **필요하면 `.env` 고치기.** 모든 줄이 주석과 설명으로 들어 있어 그대로 두어도 기본값으로 동작합니다. 보통 바꾸는 것은 캡처카드입니다. 기본값은 영상 `/dev/video0`, 소리 `hw:CARD=S3,DEV=0`(ShadowCast)입니다. 다르면 찾아봅니다.
 
    ```sh
    v4l2-ctl --list-devices
    arecord -l
    ```
 
-   `compose.yml` 옆 `.env` 파일에 적습니다.
+   그리고 `.env`에서 이 줄들의 `#`을 지우고 값을 넣습니다.
 
    ```sh
    VIDEO_DEVICE=/dev/video2
    AUDIO_DEVICE=hw:CARD=S3,DEV=0
    ```
+
+   다른 사람이 서버에 닿을 수 있으면 `TOKEN`도 여기에 넣습니다.
 
 3. **환경 점검.** 블루투스, 캡처카드, VAAPI(있으면 Tailscale도)를 확인합니다. 같은 장치를 쓰므로 서비스를 멈춘 상태에서 실행하세요.
 
@@ -126,6 +130,7 @@ Docker Compose는 같은 폴더의 `.env`를 읽습니다. 모든 값에 기본�
 | `ICE_URL` | (없음) | 집 밖 접속용 `stun:`, `turn:`, `turns:` 서버 하나. |
 | `ICE_USERNAME`, `ICE_PASSWORD` | (없음) | `ICE_URL`의 TURN 서버 계정. |
 | `PUBLIC_HOST` | (없음) | `8189/udp`를 포트포워딩할 때 공유기의 공인 IP나 DNS 이름. |
+| `COMPOSE_PROFILES` | (없음) | `moonlight`로 두면 Moonlight 호스트도 함께 시작. [Moonlight](Moonlight-ko) 참고 |
 
 볼륨·포트까지 담은 전체 표는 [설정](https://github.com/seungwook0417/switch2-remote/blob/main/docs/configuration.ko.md)에 있습니다.
 
@@ -143,9 +148,13 @@ docker compose up -d --build --remove-orphans
 
 `.env`와 페어링 절차는 같습니다.
 
+## Moonlight (선택)
+
+Moonlight 앱으로도 플레이하려면 `.env`에서 `COMPOSE_PROFILES=moonlight` 앞의 `#`을 지우고, `TOKEN`을 넣고, `docker compose up -d`를 실행합니다. 그다음 **[Moonlight](Moonlight-ko)**를 따라 앱에서 서버를 추가하고 **설정 → Moonlight 페어링**에 PIN을 넣습니다. 브라우저 접속은 그대로 함께 됩니다.
+
 ## 업데이트
 
-미리 빌드한 이미지는 새 버전의 compose 파일을 받아 `docker compose up -d`를 다시 실행합니다. 이미지 태그는 릴리즈 번호(예: `0.4.0`)로 고정돼 있습니다. 소스로 받았다면 `git pull` 뒤 위의 빌드 명령을 다시 실행합니다.
+미리 빌드한 이미지는 새 버전의 compose 파일을 받아 `docker compose up -d`를 다시 실행합니다. 이미지 태그는 릴리즈 번호(예: `0.5.0`)로 고정돼 있고 `latest`는 쓰지 않습니다. `.env`는 그대로 둡니다. 소스로 받았다면 `git pull` 뒤 위의 빌드 명령을 다시 실행합니다.
 
 Switch 주소와 설정은 `bt`, `config` 볼륨에 남으므로 업데이트해도 다시 페어링할 필요가 없습니다. `docker compose down -v`는 이 볼륨을 지우니 쓰지 마세요.
 

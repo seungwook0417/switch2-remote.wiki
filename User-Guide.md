@@ -1,10 +1,79 @@
 **English** · [한국어](User-Guide-ko)
 
-How to use the web app once the server runs ([Installation](Installation)). The screenshots show the English UI; Korean is the same layout.
+How to play once the server runs ([Installation](Installation)): in a browser, or in the [Moonlight](Moonlight) app. The screenshots show the English UI; Korean is the same layout.
 
 <img src="https://raw.githubusercontent.com/seungwook0417/switch2-remote/main/docs/images/wiki/fig-play-screen.svg" alt="Map of the play screen: status line at the top left, controller, fullscreen and settings buttons at the top right, the seat bar at the top center when there are two or more adapters, and the on-screen controller over the picture." width="100%">
 
-**Contents:** [Start](#start-playing) · [Play screen](#the-play-screen) · [On-screen controller](#on-screen-controller) · [Gamepads](#gamepads) · [Keyboard](#keyboard) · [Button remapping](#button-remapping) · [Rumble](#rumble) · [Motion](#motion) · [Settings](#settings) · [Quality](#video-quality-and-auto-quality) · [Latency](#lower-latency) · [Diagnostics](#diagnostics-and-delay-numbers) · [Controller Only](#controller-only-mode) · [Wake Switch](#wake-the-switch-2) · [Links for friends](#links-for-friends) · [Controller types](#controller-types) · [Multiple players](#multiple-players) · [Setups](#common-setups) · [Shortcuts](#shortcuts-and-options) · [FAQ](#faq)
+**Contents:** **[Play in a browser, step by step](#play-in-a-browser)** · **[Play with Moonlight](#play-with-moonlight)** · [Start](#start-playing) · [Play screen](#the-play-screen) · [On-screen controller](#on-screen-controller) · [Gamepads](#gamepads) · [Keyboard](#keyboard) · [Button remapping](#button-remapping) · [Rumble](#rumble) · [Motion](#motion) · [Settings](#settings) · [Quality](#video-quality-and-auto-quality) · [Latency](#lower-latency) · [Diagnostics](#diagnostics-and-delay-numbers) · [Controller Only](#controller-only-mode) · [Wake Switch](#wake-the-switch-2) · [Links for friends](#links-for-friends) · [Controller types](#controller-types) · [Multiple players](#multiple-players) · [Setups](#common-setups) · [Shortcuts](#shortcuts-and-options) · [FAQ](#faq)
+
+## Play in a browser
+
+New here? Follow these seven steps once. Each one says what to press, what you should see, and what to do if you do not. The sections after them explain every screen in detail.
+
+<img src="https://raw.githubusercontent.com/seungwook0417/switch2-remote/main/docs/images/wiki/fig-two-ways.svg" alt="Two ways to play: in a browser, with nothing to install, the touch controller, keyboard or a gamepad, HD rumble and links for friends; or in the Moonlight app, a native app made for a physical gamepad, paired with a PIN. Both reach the same Linux host, which talks to the Switch 2." width="100%">
+
+### 1. Open the page
+
+- **Press:** open `http://<server-ip>:8080` (or your HTTPS address) in a browser, then **Start**.
+- **You see:** the Switch screen, and a status line at the top left that reads `Switch: Connected`, `Video: Live`.
+- **If not:** `Access token required` means the server has a token: open `http://<server-ip>:8080/?k=<token>` once. A **Wake Switch** button means the console sleeps: go to [step 5](#5-wake-the-switch). For anything else open the gear, then **Diagnostics**; each failing line says what to fix.
+
+### 2. Go fullscreen
+
+- **Press:** on a phone or tablet, **Start** already goes fullscreen. On a PC, press the fullscreen button at the top right, or `Shift+F`.
+- **You see:** the picture fills the screen. After 3 seconds the buttons hide; a tap or a mouse move brings them back.
+- **If not:** on an iPhone, add the page to the Home Screen (Share → Add to Home Screen) and open it from there. That also gives you an app icon on every device.
+
+### 3. Choose how you control
+
+<img src="https://raw.githubusercontent.com/seungwook0417/switch2-remote/main/docs/images/wiki/fig-touch-controller.svg" alt="Slide a finger across the D-pad for eight directions, drag a stick, press several buttons at once, and hold Shake. Size and opacity are under Settings, On-screen controller." width="100%">
+
+- **Touch:** the on-screen controller is there by itself on a phone or tablet. Tap **A**.
+- **Gamepad:** connect it to your device and press any button. The on-screen controller hides.
+- **Keyboard:** `W` `A` `S` `D` moves, `Enter` is A, `Backspace` is B, `Home` is HOME. All keys: [Keyboard](#keyboard).
+- **You see:** the cursor on the Switch moves. The status line shows `Input: UDP` (or `WS`).
+- **If not:** a gamepad needs the **HTTPS** address ([HTTPS and remote access](Installation#https-and-remote-access)); press a button to wake it. If nothing reaches the Switch, the status line says why (for example `Switch: Connecting`).
+
+### 4. Take a seat
+
+Only when the server has two or more Bluetooth adapters. With one adapter everyone plays seat 1 and you can skip this.
+
+- **Press:** the first visit asks for a seat: pick one. Later, use the **1P–4P** bar at the top center, or `[` and `]`.
+- **You see:** your seat is highlighted, and seats used by other devices are marked.
+- **If not:** no seat bar means one adapter. More in [Multiple players](#multiple-players).
+
+### 5. Wake the Switch
+
+<img src="https://raw.githubusercontent.com/seungwook0417/switch2-remote/main/docs/images/wiki/fig-wake.svg" alt="Register once: put the Switch 2 to sleep, press Register Switch Wake in Settings, Controller, and within 30 seconds press HOME on a Switch 2 controller registered on that console. Then the Wake Switch button turns the console on and the controller reconnects, usually within 10 seconds." width="100%">
+
+- **Press:** **Wake Switch** in the middle of the screen. It shows when the console sleeps.
+- **You see:** the console turns on, the button disappears, and the picture comes back, usually within 10 seconds.
+- **If not:** waking needs a one-time registration with one of your own Switch 2 controllers: [Wake the Switch 2](#wake-the-switch-2). If it is registered, press the button once more.
+
+### 6. Change the quality
+
+- **Press:** the gear, then **Quality preset**, and pick one.
+- **You see:** the picture pauses for 1 to 3 seconds and returns in the new quality.
+- **If it stutters:** leave **Auto quality** on, and try **Latency & stutter → Receive buffer → 40 ms**. More in [Video quality](#video-quality-and-auto-quality).
+
+### 7. Invite a friend
+
+<img src="https://raw.githubusercontent.com/seungwook0417/switch2-remote/main/docs/images/wiki/fig-why.svg" alt="One Switch 2 stays in its dock and several people play it, each on their own device: a phone in a browser, a PC in the Moonlight app, a tablet with a gamepad, and a friend who watches through a link. A Wake Switch button turns the sleeping console on." width="100%">
+
+- **Press:** the gear, **Share Links**, pick **Watch** or **Play Seat**, then **Create** and **Copy**. Send the link.
+- **You see:** the link in the list. Your friend opens it in their own browser and needs no Switch.
+- **If not:** no **Share Links** row means the server has no `TOKEN`, or you did not open the page with it. More in [Links for friends](#links-for-friends).
+
+## Play with Moonlight
+
+Prefer an app and a physical gamepad? The [Moonlight](https://moonlight-stream.org) apps connect to the same server, next to the browser.
+
+1. On the server, uncomment `COMPOSE_PROFILES=moonlight` in `.env` and run `docker compose up -d`.
+2. In Moonlight, pick the computer **Switch 2**. It shows a 4-digit PIN.
+3. In the web app, open **Settings → Moonlight Pairing**, type the PIN, and press **Pair**.
+4. Start the app **Switch 2** in Moonlight and press a button on the gamepad.
+
+Every step, with what you should see and what to do if you do not: **[Moonlight](Moonlight)**.
 
 ## Start playing
 
@@ -118,6 +187,7 @@ The gear button opens settings. The first screen holds what you change most; eve
 | Latency & stutter | Receive buffer, Low-latency encoding, Disable A/V sync |
 | Display & language | Fullscreen on start, Visual rumble feedback, Language (Korean/English) |
 | Share Links | Only with `TOKEN` set, for the admin |
+| Moonlight Pairing | Only with the `moonlight` profile, for the admin: enter a PIN, see paired devices, unpair. See [Moonlight](Moonlight) |
 | Diagnostics | Status of every part, Copy Diagnostics |
 
 <img src="https://raw.githubusercontent.com/seungwook0417/switch2-remote/main/docs/images/settings-fold-open.webp" alt="Settings home in a single column on an unfolded foldable" width="320">
@@ -301,8 +371,14 @@ Input still works over the WebSocket. UDP avoids stalls from retransmission, so 
 **Can I run "Update Controllers" on the Switch?**
 No. It stalls at 0% with an emulated controller. `docker compose stop nxbt` cancels it.
 
+**Can I use the Moonlight app?**
+Yes, next to the browser. See [Moonlight](Moonlight).
+
+**Can a friend without a Switch play?**
+Yes. Send a seat link ([Links for friends](#links-for-friends)) and they play from their own browser; a watch link only shows the game. More than one seat at a time needs one Bluetooth adapter per seat.
+
 **Is it safe to open to the internet?**
-Not directly. There is no login by default. Keep it on your LAN or a tailnet, and set `TOKEN` when others can reach it.
+Not directly. There is no login by default. Keep it on your LAN or a tailnet, and set `TOKEN` when others can reach it. Never forward the Moonlight ports.
 
 **Something else is wrong.**
 Open **Settings → Diagnostics**, check [Troubleshooting](https://github.com/seungwook0417/switch2-remote/blob/main/docs/troubleshooting.md), and file a [bug report](https://github.com/seungwook0417/switch2-remote/issues/new/choose) with the copied diagnostics.

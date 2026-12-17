@@ -2,9 +2,32 @@
 
 **English** · [한국어](Home-ko)
 
-switch2-remote lets you play a Nintendo Switch 2 from a browser on your phone, tablet, or PC. A small always-on Linux box sits next to the dock. It captures the HDMI picture, streams it to the browser over WebRTC, and connects to the Switch as a Bluetooth controller.
+switch2-remote lets you play a Nintendo Switch 2 from a browser on your phone, tablet, or PC, or from the Moonlight app. A small always-on Linux box sits next to the dock. It captures the HDMI picture, streams it to the browser over WebRTC, and connects to the Switch as a Bluetooth controller.
 
 Nothing is installed on the Switch. It runs on a stock Switch 2 with official firmware: video comes from the HDMI output through a capture card, and input arrives as an ordinary Bluetooth controller.
+
+## Why switch2-remote
+
+<p align="center"><img src="https://raw.githubusercontent.com/seungwook0417/switch2-remote/main/docs/images/wiki/fig-why.svg" alt="One Switch 2 stays in its dock and several people play it, each on their own device: a phone in a browser, a PC in the Moonlight app, a tablet with a gamepad, and a friend who watches through a link. A Wake Switch button turns the sleeping console on." width="100%"></p>
+
+- **Friends without a Switch play along.** Each person joins from their own phone, tablet, PC, or TV. Send a [seat link or a watch link](User-Guide#links-for-friends). Seats 1–4 need one Bluetooth adapter each (experimental).
+- **Wake the sleeping Switch 2 from the page.** Press [Wake Switch](User-Guide#wake-the-switch-2) and play, without walking to the console.
+- **The Switch stays in its dock.** Play from another room, or away from home over Tailscale. Nothing to carry or charge.
+- **No mods.** A stock Switch 2 on official firmware. Nothing is installed on the console.
+- **Just a browser, or the Moonlight app.** The browser needs no install. Moonlight is there when you prefer a native app and a physical gamepad.
+- **The controller and screen you already have.** DualSense, Xbox pad, keyboard, or touch, on a phone, tablet, monitor, or TV.
+- **Self-hosted.** No cloud account and no relay server of ours.
+
+A Switch is a handheld, but there is only one of it. Docked at home, it can be played from any room, by a friend in another city, on the screen and controller each person already has.
+
+## Two ways to play
+
+<p align="center"><img src="https://raw.githubusercontent.com/seungwook0417/switch2-remote/main/docs/images/wiki/fig-two-ways.svg" alt="Two ways to play: in a browser, with nothing to install, the touch controller, keyboard or a gamepad, HD rumble and links for friends; or in the Moonlight app, a native app made for a physical gamepad, paired with a PIN. Both reach the same Linux host, which talks to the Switch 2." width="100%"></p>
+
+- **[Play in a browser](User-Guide#play-in-a-browser):** open the address and press **Start**. Always on.
+- **[Play in the Moonlight app](Moonlight):** one line in `.env`, then pair with a PIN. Optional.
+
+Both can be on at the same time.
 
 ## Features
 
@@ -16,6 +39,7 @@ Nothing is installed on the Switch. It runs on a stock Switch 2 with official fi
 - **Made for poor networks.** It reconnects by itself, shows a mark when the network is unstable, and has a Controller Only mode that receives no video. Auto quality lowers the preset when packets are lost.
 - **Wake the Switch 2 from the page**, after a one-time registration with one of your Switch 2 controllers.
 - **Links for friends.** With an access token set, give a friend a link that only watches or one that plays a single seat. The server enforces both.
+- **Moonlight, if you prefer an app.** One line in `.env` adds a Moonlight host next to the browser; devices pair with a PIN. See [Moonlight](Moonlight).
 - **Diagnostics.** One screen shows the capture device, Bluetooth, Switch connection, encoder, stream, input path, and delay, each marked OK, Check, or Fail.
 
 
@@ -36,7 +60,8 @@ One `compose.yml` runs three containers. `encoder` captures and encodes with ffm
 ## Where to go next
 
 - **[Installation](Installation):** what you need, setting up with the prebuilt images, first pairing, HTTPS and remote access, install problems.
-- **[User Guide](User-Guide):** every screen and setting, controllers, rumble and motion, Wake Switch, links for friends, common setups, shortcuts, FAQ.
+- **[User Guide](User-Guide):** playing in a browser step by step, every screen and setting, controllers, rumble and motion, Wake Switch, links for friends, common setups, shortcuts, FAQ.
+- **[Moonlight](Moonlight):** turning it on, adding the server, PIN pairing, gamepads and seats, problems.
 - In the repository: [Configuration](https://github.com/seungwook0417/switch2-remote/blob/main/docs/configuration.md) (environment variables, volumes, ports), [Troubleshooting](https://github.com/seungwook0417/switch2-remote/blob/main/docs/troubleshooting.md), [Measuring latency](https://github.com/seungwook0417/switch2-remote/blob/main/docs/latency.md), [Changelog](https://github.com/seungwook0417/switch2-remote/blob/main/CHANGELOG.md).
 - Found a bug? Copy the text from **Settings → Diagnostics** into a [bug report](https://github.com/seungwook0417/switch2-remote/issues/new/choose).
 

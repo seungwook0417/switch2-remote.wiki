@@ -49,28 +49,32 @@ A DualSense on an iPad needs iPadOS 14.5 or later.
 
 Images for x86-64 are published to the GitHub Container Registry, so there is nothing to clone or build.
 
-<img src="https://raw.githubusercontent.com/seungwook0417/switch2-remote/main/docs/images/wiki/fig-install-steps.svg" alt="Download compose.yml, set devices in .env if needed, run the environment check, start the stack, pair on the Switch, and open the page on port 8080." width="100%">
+<img src="https://raw.githubusercontent.com/seungwook0417/switch2-remote/main/docs/images/wiki/fig-install-steps.svg" alt="Download compose.yml and .env, set devices in .env if needed, run the environment check, start the stack, pair on the Switch, and open the page on port 8080." width="100%">
 
-1. **Download the compose file** into an empty folder.
+1. **Download two files** into an empty folder: the compose file and the settings file.
 
    ```sh
    mkdir switch2-remote && cd switch2-remote
-   curl -fsSL -o compose.yml https://raw.githubusercontent.com/seungwook0417/switch2-remote/v0.4.0/compose.image.yml
+   curl -fsSL -o compose.yml https://raw.githubusercontent.com/seungwook0417/switch2-remote/v0.5.0/compose.image.yml -o .env https://raw.githubusercontent.com/seungwook0417/switch2-remote/v0.5.0/.env.example
    ```
 
-2. **Find your devices.** The defaults are `/dev/video0` for video and `hw:CARD=S3,DEV=0` for audio (a ShadowCast). If yours differ, list them:
+   **You should see** `compose.yml` and `.env` in the folder (`ls -a`).
+
+2. **Edit `.env` if you need to.** Every line is commented out and explained, so the defaults work as they are. The usual change is the capture card: the defaults are `/dev/video0` for video and `hw:CARD=S3,DEV=0` for audio (a ShadowCast). If yours differ, list them:
 
    ```sh
    v4l2-ctl --list-devices
    arecord -l
    ```
 
-   and put the values in a `.env` file next to `compose.yml`:
+   then remove the `#` on these lines in `.env` and put your values:
 
    ```sh
    VIDEO_DEVICE=/dev/video2
    AUDIO_DEVICE=hw:CARD=S3,DEV=0
    ```
+
+   Set `TOKEN` there too when anyone else can reach the server.
 
 3. **Check the environment.** This tests Bluetooth, the capture card, and VAAPI (and Tailscale, if present). Run it while the services are stopped, because it needs the same devices.
 
@@ -110,7 +114,7 @@ Two things to avoid on the Switch while this controller is connected: do not run
 
 ## Settings in `.env`
 
-Docker Compose reads `.env` from the same folder. Set only what you need; every value has a default.
+Docker Compose reads `.env` from the same folder. The `.env` you downloaded ([`.env.example`](https://github.com/seungwook0417/switch2-remote/blob/main/.env.example)) lists every value, commented out, with its default and an example. Remove the `#` only on the lines you need.
 
 | Variable | Default | What it does |
 |---|---|---|
@@ -126,6 +130,7 @@ Docker Compose reads `.env` from the same folder. Set only what you need; every 
 | `ICE_URL` | (unset) | One `stun:`, `turn:`, or `turns:` server for playing away from home. |
 | `ICE_USERNAME`, `ICE_PASSWORD` | (unset) | Credentials for a TURN server in `ICE_URL`. |
 | `PUBLIC_HOST` | (unset) | Your router's public IP or DNS name when you forward `8189/udp`. |
+| `COMPOSE_PROFILES` | (unset) | `moonlight` also starts the Moonlight host. See [Moonlight](Moonlight) |
 
 The full table, with volumes and ports, is in [Configuration](https://github.com/seungwook0417/switch2-remote/blob/main/docs/configuration.md#environment-variables).
 
@@ -143,9 +148,13 @@ docker compose up -d --build --remove-orphans
 
 The `.env` file and the pairing steps are the same.
 
+## Moonlight (optional)
+
+To also play from the Moonlight app, remove the `#` in front of `COMPOSE_PROFILES=moonlight` in `.env`, set `TOKEN`, and run `docker compose up -d`. Then follow **[Moonlight](Moonlight)**: add the server in the app and enter its PIN under **Settings → Moonlight Pairing**. The browser keeps working next to it.
+
 ## Update
 
-For the prebuilt images, download the compose file of the new version and run `docker compose up -d` again. The image tag is pinned to the release (for example `0.4.0`). For a source checkout, `git pull` and run the build command above again.
+For the prebuilt images, download the compose file of the new version and run `docker compose up -d` again. The image tag is pinned to the release (for example `0.5.0`), never `latest`. Keep your `.env`. For a source checkout, `git pull` and run the build command above again.
 
 The Switch address and the settings are kept in the `bt` and `config` volumes, so an update does not need pairing again. Do not run `docker compose down -v`: it deletes those volumes.
 
