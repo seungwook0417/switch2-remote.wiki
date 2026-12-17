@@ -18,7 +18,6 @@ Nothing is installed on the Switch. It runs on a stock Switch 2 with official fi
 - **Links for friends.** With an access token set, give a friend a link that only watches or one that plays a single seat. The server enforces both.
 - **Diagnostics.** One screen shows the capture device, Bluetooth, Switch connection, encoder, stream, input path, and delay, each marked OK, Check, or Fail.
 
-> **Note:** Auto quality, Wake Switch, links for friends, Diagnostics, button remapping, and the STUN/TURN settings for playing away from home are on `main` and listed under *Unreleased* in the [changelog](https://github.com/seungwook0417/switch2-remote/blob/main/CHANGELOG.md). The v0.3.0 images do not have them yet. To use them now, [build from source](Installation#build-from-source).
 
 ## Screens
 

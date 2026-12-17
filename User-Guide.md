@@ -1,6 +1,8 @@
 **English** · [한국어](User-Guide-ko)
 
-How to use the web app once the server runs ([Installation](Installation)). The screenshots show the English UI; Korean is the same layout. Features marked **next release** are on `main` but not in the v0.3.0 images yet.
+How to use the web app once the server runs ([Installation](Installation)). The screenshots show the English UI; Korean is the same layout.
+
+<img src="https://raw.githubusercontent.com/seungwook0417/switch2-remote/main/docs/images/wiki/fig-play-screen.svg" alt="Map of the play screen: status line at the top left, controller, fullscreen and settings buttons at the top right, the seat bar at the top center when there are two or more adapters, and the on-screen controller over the picture." width="100%">
 
 **Contents:** [Start](#start-playing) · [Play screen](#the-play-screen) · [On-screen controller](#on-screen-controller) · [Gamepads](#gamepads) · [Keyboard](#keyboard) · [Button remapping](#button-remapping) · [Rumble](#rumble) · [Motion](#motion) · [Settings](#settings) · [Quality](#video-quality-and-auto-quality) · [Latency](#lower-latency) · [Diagnostics](#diagnostics-and-delay-numbers) · [Controller Only](#controller-only-mode) · [Wake Switch](#wake-the-switch-2) · [Links for friends](#links-for-friends) · [Controller types](#controller-types) · [Multiple players](#multiple-players) · [Setups](#common-setups) · [Shortcuts](#shortcuts-and-options) · [FAQ](#faq)
 
@@ -29,6 +31,8 @@ How to use the web app once the server runs ([Installation](Installation)). The 
 
 It appears by itself on touch devices when no gamepad is connected and hides when one connects. The top-right controller button shows or hides it by hand (connecting a gamepad switches back to automatic).
 
+<img src="https://raw.githubusercontent.com/seungwook0417/switch2-remote/main/docs/images/wiki/fig-touch-controller.svg" alt="Slide a finger across the D-pad for eight directions, drag a stick, press several buttons at once, and hold Shake. Size and opacity are under Settings, On-screen controller." width="100%">
+
 - Multi-touch buttons, an 8-way D-pad you can slide across, two analog sticks, and a **Shake** button at the top center. Input is sent the moment you touch.
 - **Settings → On-screen controller** sets the size (70–140%, default 100%) and opacity (20–100%, default 60%). The slider screen keeps the pad visible while you adjust it.
 
@@ -46,6 +50,8 @@ Gamepads need HTTPS. Press any button and the pad is picked up; the on-screen co
 
 The keyboard works over plain HTTP too. It is ignored while a dialog or text field has focus, or while `Ctrl`, `Alt`, or `Meta` is held. Default keys:
 
+<img src="https://raw.githubusercontent.com/seungwook0417/switch2-remote/main/docs/images/wiki/fig-keyboard.svg" alt="W A S D is the left stick, the arrow keys the right stick, T F G H the D-pad, L or Enter is A, K or Backspace is B, I is X, J is Y, Q and E are L and R, 1 and 3 are ZL and ZR, minus and equals are − and +, Home and End are HOME and Capture, C and V click the sticks, M shakes, and the brackets switch seats." width="100%">
+
 | Switch | Key | Switch | Key |
 |---|---|---|---|
 | Left stick | `W` `A` `S` `D` | Right stick | `↑` `←` `↓` `→` |
@@ -59,7 +65,7 @@ The keyboard works over plain HTTP too. It is ignored while a dialog or text fie
 
 ## Button remapping
 
-*Next release.* **Settings → Button remapping** chooses which key and which gamepad button sends each Switch button.
+**Settings → Button remapping** chooses which key and which gamepad button sends each Switch button.
 
 <img src="https://raw.githubusercontent.com/seungwook0417/switch2-remote/main/docs/images/wiki/button-remap.webp" alt="Button remapping screen: a grid of Switch buttons with their current keys; the X row is highlighted and the hint asks to press a keyboard key or gamepad button" width="640">
 
@@ -73,6 +79,8 @@ The keyboard works over plain HTTP too. It is ignored while a dialog or text fie
 - While a row waits, gamepad input is not sent to the Switch.
 
 ## Rumble
+
+<img src="https://raw.githubusercontent.com/seungwook0417/switch2-remote/main/docs/images/wiki/fig-rumble-motion.svg" alt="Rumble goes from the Switch through the server to the gamepad, or to phone vibration, or to a blue edge flash on iPad. Shake is a button on every input; tilt control sends the phone's sensors as controller motion over HTTPS." width="100%">
 
 | Client | Gamepad | Without a gamepad |
 |---|---|---|
@@ -100,17 +108,17 @@ The gear button opens settings. The first screen holds what you change most; eve
 
 | Screen | What is there |
 |---|---|
-| Home | Quality preset, Auto quality (next release), Stats overlay, Controller Only, Reconnect Now / Cancel Pairing |
+| Home | Quality preset, Auto quality, Stats overlay, Controller Only, Reconnect Now / Cancel Pairing |
 | Slots | Only with 2 or more adapters: default seat, routing per input source, per-seat type and re-pair |
-| Controller | Controller type, Re-pair, Register Switch Wake (next release), Swap A/B layout, Stick deadzone |
+| Controller | Controller type, Re-pair, Register Switch Wake, Swap A/B layout, Stick deadzone |
 | Motion | Tilt control, Calibrate zero, How to shake & motion |
 | On-screen controller | Button size, Opacity |
 | Keyboard | Keyboard input on/off, key table |
-| Button remapping | One row per Switch button (next release) |
+| Button remapping | One row per Switch button |
 | Latency & stutter | Receive buffer, Low-latency encoding, Disable A/V sync |
 | Display & language | Fullscreen on start, Visual rumble feedback, Language (Korean/English) |
-| Share Links | Only with `TOKEN` set, for the admin (next release) |
-| Diagnostics | Status of every part, Copy Diagnostics (next release) |
+| Share Links | Only with `TOKEN` set, for the admin |
+| Diagnostics | Status of every part, Copy Diagnostics |
 
 <img src="https://raw.githubusercontent.com/seungwook0417/switch2-remote/main/docs/images/settings-fold-open.webp" alt="Settings home in a single column on an unfolded foldable" width="320">
 
@@ -122,7 +130,9 @@ Quality, low-latency encoding, auto quality, controller type, and pairing are ke
 
 **Quality preset** (settings home): `1080p 60fps · 10Mbps` (default), `1080p 60fps · 6Mbps`, `720p 60fps · 5Mbps`, or `720p 30fps · 2.5Mbps`. A change restarts the encoder, so the video pauses for 1–3 seconds.
 
-**Auto quality** (next release, default on, server-wide): when video packet loss of 2% or more, or a round-trip time of 150 ms or more, lasts 15 seconds, it lowers the preset one step and shows a short notice. After 60 seconds without them it raises one step, never above the preset you picked. With several viewers the worst connection decides, because one encoder serves everyone. Devices in Controller Only mode, devices in the background, and watch links are not counted.
+<img src="https://raw.githubusercontent.com/seungwook0417/switch2-remote/main/docs/images/wiki/fig-auto-quality.svg" alt="When packet loss of 2% or more or a round-trip time of 150 ms or more lasts 15 seconds, auto quality lowers the preset one step. After 60 stable seconds it raises one step, never above the preset you picked." width="100%">
+
+**Auto quality** (default on, server-wide): when video packet loss of 2% or more, or a round-trip time of 150 ms or more, lasts 15 seconds, it lowers the preset one step and shows a short notice. After 60 seconds without them it raises one step, never above the preset you picked. With several viewers the worst connection decides, because one encoder serves everyone. Devices in Controller Only mode, devices in the background, and watch links are not counted.
 
 ## Lower latency
 
@@ -138,7 +148,9 @@ Quality, low-latency encoding, auto quality, controller type, and pairing are ke
 
 ## Diagnostics and delay numbers
 
-*Next release.* **Settings → Diagnostics** shows the state of the running services on one screen without stopping anything: capture device (name, format, actual fps), Bluetooth adapter, Switch connection per seat, encoder, video stream and viewers, input path, access method, auto quality, ICE server type, and version. Each line is **OK**, **Check**, or **Fail**; lines that are not OK show a one-line fix and a link to Troubleshooting. It refreshes every 2 seconds.
+**Settings → Diagnostics** shows the state of the running services on one screen without stopping anything: capture device (name, format, actual fps), Bluetooth adapter, Switch connection per seat, encoder, video stream and viewers, input path, access method, auto quality, ICE server type, and version. Each line is **OK**, **Check**, or **Fail**; lines that are not OK show a one-line fix and a link to Troubleshooting. It refreshes every 2 seconds.
+
+<img src="https://raw.githubusercontent.com/seungwook0417/switch2-remote/main/docs/images/wiki/fig-latency.svg" alt="Video delay in Diagnostics is receive buffer plus decode plus half the network round trip. Input delay is half the round trip to the server. Capture and encoding, the display, and Bluetooth to the Switch (about 8 to 16 ms) are not included." width="100%">
 
 <img src="https://raw.githubusercontent.com/seungwook0417/switch2-remote/main/docs/images/wiki/diagnostics.webp" alt="Diagnostics screen on a phone: twelve lines marked OK, including video delay 12 ms (buffer 10 + decode 1 + network 1) and input delay 1 ms, with a Copy Diagnostics button" width="300">
 
@@ -159,7 +171,9 @@ They leave out capture and encoding on the server, the display's own delay, and 
 
 ## Wake the Switch 2
 
-*Next release.* When the Switch 2 sleeps, a **Wake Switch** button shows in the middle of the screen. Press it: the server turns the console on and reconnects the controller.
+When the Switch 2 sleeps, a **Wake Switch** button shows in the middle of the screen. Press it: the server turns the console on and reconnects the controller.
+
+<img src="https://raw.githubusercontent.com/seungwook0417/switch2-remote/main/docs/images/wiki/fig-wake.svg" alt="Register once: put the Switch 2 to sleep, press Register Switch Wake in Settings, Controller, and within 30 seconds press HOME on a Switch 2 controller registered on that console. Then the Wake Switch button turns the console on and the controller reconnects, usually within 10 seconds." width="100%">
 
 <img src="https://raw.githubusercontent.com/seungwook0417/switch2-remote/main/docs/images/wiki/wake-button.webp" alt="Play screen with no picture and a white Wake Switch button in the middle; the status line reads Switch: Connecting" width="640">
 
@@ -183,7 +197,9 @@ The signal is saved in the `/config` volume, so it survives restarts and works f
 
 ## Links for friends
 
-*Next release.* Only when the server has `TOKEN` set and you opened the page with it (you are the admin). **Settings → Share Links** creates links with a narrower role:
+Only when the server has `TOKEN` set and you opened the page with it (you are the admin). **Settings → Share Links** creates links with a narrower role:
+
+<img src="https://raw.githubusercontent.com/seungwook0417/switch2-remote/main/docs/images/wiki/fig-share-links.svg" alt="With TOKEN set, the admin creates a Watch link or a Play Seat link under Settings, Share Links. The server checks the role on every request: a watcher gets video and sound only, a seat player controls one seat, and neither can change settings. Deleting a link disconnects everyone on it." width="100%">
 
 | Link | Can | Cannot |
 |---|---|---|
@@ -202,11 +218,15 @@ The signal is saved in the `/config` volume, so it survives restarts and works f
 
 **Settings → Controller → Controller type:** Pro Controller, Joy-Con L (sideways), or Joy-Con R (sideways). Sideways Joy-Con suits games that give each player one sideways Joy-Con.
 
+<img src="https://raw.githubusercontent.com/seungwook0417/switch2-remote/main/docs/images/wiki/fig-controller-types.svg" alt="Pro Controller, or one sideways Joy-Con L or R. Sideways, L and ZL send SL, R and ZR send SR, and the server turns stick and buttons so input stays screen-relative. Register with L plus R, sent as SL plus SR." width="100%">
+
 Changing the type restarts that seat waiting for registration: open **Change Grip/Order** (or the game's controller screen) on the Switch and press **L+R** (sent as **SL+SR** for Joy-Con). Your input stays screen-relative; the server rotates sticks and face buttons for the sideways Joy-Con and ignores buttons it does not have.
 
 ## Multiple players
 
 *Experimental, tested with one adapter only.* Each Bluetooth adapter is one controller, so the number of seats equals the number of adapters (up to 4). Plug in more USB dongles and restart `nxbt`; each new seat waits for pairing.
+
+<img src="https://raw.githubusercontent.com/seungwook0417/switch2-remote/main/docs/images/wiki/fig-seats.svg" alt="Each Bluetooth adapter on the server is one controller on the Switch, up to four seats. Each device or gamepad can drive a different seat; one device can switch seats with the 1P to 4P bar or a shortcut." width="100%">
 
 - **Several devices:** on the first visit each device asks for a seat and remembers it (**Settings → Slots** changes or resets it). Seats used by other devices are marked.
 - **One device, taking turns:** the **1P–4P** bar at the top center, `[` / `]` on the keyboard, or a gamepad shortcut (`−` + left stick click + `L`/`R`; the help **!** shows it for Xbox, DualSense, and Pro Controller).
@@ -218,6 +238,8 @@ Changing the type restarts that seat waiting for registration: open **Change Gri
 
 ### iPad + DualSense (recommended)
 
+<img src="https://raw.githubusercontent.com/seungwook0417/switch2-remote/main/docs/images/wiki/fig-ipad-dualsense.svg" alt="Hold PS and Create until the light bar flashes, pick the controller in iPad Settings, Bluetooth, open the page in Safari over HTTPS and press any button. Face buttons follow position, Create plus Options is HOME, Create plus R3 is shake." width="100%">
+
 1. Hold **PS + Create** until the light bar flashes, then pick the DualSense in iPad **Settings → Bluetooth** (iPadOS 14.5 or later).
 2. Open the page in Safari over **HTTPS** and add it to the Home Screen.
 3. Press any button on the DualSense. The on-screen controller hides.
@@ -228,7 +250,7 @@ HOME is **Create + Options**; shake is **Create + R3**. There is no Capture butt
 
 1. Install Tailscale on the server and the phone, and run `sudo tailscale serve --bg http://127.0.0.1:8080` on the server.
 2. Open `https://<host>.<tailnet>.ts.net` and add it to the home screen.
-3. On cellular, **Receive buffer: Auto** uses 40 ms. Leave **Auto quality** on (next release) so a weak signal lowers the preset instead of stuttering.
+3. On cellular, **Receive buffer: Auto** uses 40 ms. Leave **Auto quality** on so a weak signal lowers the preset instead of stuttering.
 4. If you watch on a TV at home and only need a pad, turn on **Controller Only**.
 
 Without Tailscale, see [HTTPS and remote access](Installation#https-and-remote-access).
@@ -259,6 +281,8 @@ Without Tailscale, see [HTTPS and remote access](Installation#https-and-remote-a
 **Do I need to modify the Switch or install anything on it?**
 No. Video comes from HDMI through a capture card and input arrives as an ordinary Bluetooth controller.
 
+<img src="https://raw.githubusercontent.com/seungwook0417/switch2-remote/main/docs/images/wiki/fig-troubleshooting.svg" alt="Start with Settings, Diagnostics. Then match the symptom: no picture, the Switch does not see the controller, gamepad not detected, input says WS, audio slightly off, or the check fails while running, each with its fix." width="100%">
+
 **Does it work with the first Nintendo Switch?**
 The project is built and tested for the Switch 2. Wake Switch works only on a Switch 2.
 
@@ -281,4 +305,4 @@ No. It stalls at 0% with an emulated controller. `docker compose stop nxbt` canc
 Not directly. There is no login by default. Keep it on your LAN or a tailnet, and set `TOKEN` when others can reach it.
 
 **Something else is wrong.**
-Open **Settings → Diagnostics** (next release), check [Troubleshooting](https://github.com/seungwook0417/switch2-remote/blob/main/docs/troubleshooting.md), and file a [bug report](https://github.com/seungwook0417/switch2-remote/issues/new/choose) with the copied diagnostics.
+Open **Settings → Diagnostics**, check [Troubleshooting](https://github.com/seungwook0417/switch2-remote/blob/main/docs/troubleshooting.md), and file a [bug report](https://github.com/seungwook0417/switch2-remote/issues/new/choose) with the copied diagnostics.

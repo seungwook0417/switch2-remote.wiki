@@ -2,6 +2,8 @@
 
 This page covers setting up the server next to the Switch 2 and opening the page from a phone, tablet, or PC. The longer reference is in the repository: [Configuration](https://github.com/seungwook0417/switch2-remote/blob/main/docs/configuration.md) and [Troubleshooting](https://github.com/seungwook0417/switch2-remote/blob/main/docs/troubleshooting.md).
 
+<img src="https://raw.githubusercontent.com/seungwook0417/switch2-remote/main/docs/images/wiki/fig-hardware.svg" alt="The Switch 2 sits in its dock. An HDMI cable goes from the dock to a capture card, the capture card plugs into a USB 3 port on the Linux host, and a Bluetooth adapter on the host stays within a few meters of the Switch. Phones, tablets and PCs reach the host over the LAN or Tailscale." width="100%">
+
 ## What you need
 
 ### Server side
@@ -47,11 +49,13 @@ A DualSense on an iPad needs iPadOS 14.5 or later.
 
 Images for x86-64 are published to the GitHub Container Registry, so there is nothing to clone or build.
 
+<img src="https://raw.githubusercontent.com/seungwook0417/switch2-remote/main/docs/images/wiki/fig-install-steps.svg" alt="Download compose.yml, set devices in .env if needed, run the environment check, start the stack, pair on the Switch, and open the page on port 8080." width="100%">
+
 1. **Download the compose file** into an empty folder.
 
    ```sh
    mkdir switch2-remote && cd switch2-remote
-   curl -fsSL -o compose.yml https://raw.githubusercontent.com/seungwook0417/switch2-remote/v0.3.0/compose.image.yml
+   curl -fsSL -o compose.yml https://raw.githubusercontent.com/seungwook0417/switch2-remote/v0.4.0/compose.image.yml
    ```
 
 2. **Find your devices.** The defaults are `/dev/video0` for video and `hw:CARD=S3,DEV=0` for audio (a ShadowCast). If yours differ, list them:
@@ -88,6 +92,8 @@ Images for x86-64 are published to the GitHub Container Registry, so there is no
 
 ## First pairing
 
+<img src="https://raw.githubusercontent.com/seungwook0417/switch2-remote/main/docs/images/wiki/fig-pairing.svg" alt="On the Switch 2 open System Settings, Controllers and Accessories, Change Grip/Order. The server joins as a Pro Controller; if it does not appear, press L and R together on the page. Press A on the Switch to close the screen. Later restarts reconnect by themselves." width="100%">
+
 1. On the Switch 2, open **System Settings → Controllers and Accessories → Change Grip/Order**.
 2. The first start waits for pairing as a Pro Controller. When it shows up on the Switch, press **A** to close the screen.
 3. Later restarts reconnect by themselves, using the Switch address saved in the `bt` volume.
@@ -117,11 +123,11 @@ Docker Compose reads `.env` from the same folder. Set only what you need; every 
 | `TOKEN` | (unset) | Access token. With it set, only devices that opened the page with `?k=<token>` can watch and control |
 | `PAIR` | (unset) | `1` ignores the saved Switch address and waits for pairing |
 | `SLOTS` | `4` | Maximum number of seats (one per Bluetooth adapter) |
-| `ICE_URL` | (unset) | One `stun:`, `turn:`, or `turns:` server for playing away from home. Next release |
-| `ICE_USERNAME`, `ICE_PASSWORD` | (unset) | Credentials for a TURN server in `ICE_URL`. Next release |
-| `PUBLIC_HOST` | (unset) | Your router's public IP or DNS name when you forward `8189/udp`. Next release |
+| `ICE_URL` | (unset) | One `stun:`, `turn:`, or `turns:` server for playing away from home. |
+| `ICE_USERNAME`, `ICE_PASSWORD` | (unset) | Credentials for a TURN server in `ICE_URL`. |
+| `PUBLIC_HOST` | (unset) | Your router's public IP or DNS name when you forward `8189/udp`. |
 
-"Next release" means the setting is on `main` but not in the v0.3.0 images; [build from source](#build-from-source) to use it now. The full table, with volumes and ports, is in [Configuration](https://github.com/seungwook0417/switch2-remote/blob/main/docs/configuration.md#environment-variables).
+The full table, with volumes and ports, is in [Configuration](https://github.com/seungwook0417/switch2-remote/blob/main/docs/configuration.md#environment-variables).
 
 To set an access token, pick a hard-to-guess value (for example `openssl rand -hex 16`), put `TOKEN=<token>` in `.env`, and run `docker compose up -d`. Then open `http://<server-ip>:8080/?k=<token>` once on each device. The browser stores the token and removes it from the address bar.
 
@@ -139,13 +145,15 @@ The `.env` file and the pairing steps are the same.
 
 ## Update
 
-For the prebuilt images, download the compose file of the new version and run `docker compose up -d` again. The image tag is pinned to the release (for example `0.3.0`). For a source checkout, `git pull` and run the build command above again.
+For the prebuilt images, download the compose file of the new version and run `docker compose up -d` again. The image tag is pinned to the release (for example `0.4.0`). For a source checkout, `git pull` and run the build command above again.
 
 The Switch address and the settings are kept in the `bt` and `config` volumes, so an update does not need pairing again. Do not run `docker compose down -v`: it deletes those volumes.
 
 ## HTTPS and remote access
 
 Over plain `http://` on your LAN, video, the on-screen controller, and the keyboard work. Gamepads, screen wake lock, and tilt control need HTTPS.
+
+<img src="https://raw.githubusercontent.com/seungwook0417/switch2-remote/main/docs/images/wiki/fig-remote-access.svg" alt="Plain http on the LAN gives video, the on-screen controller and the keyboard. Tailscale serve or a reverse proxy adds HTTPS, which browsers need for gamepads, screen wake lock and tilt control." width="100%">
 
 **Tailscale (recommended).** Install [Tailscale](https://tailscale.com) on the host and on each device, then run on the host:
 
@@ -157,7 +165,7 @@ Open `https://<host>.<tailnet>.ts.net` from any device in your tailnet. The cert
 
 **Reverse proxy** (Caddy, nginx, …). Proxy HTTPS, including WebSocket upgrades on `/ws`, to `http://127.0.0.1:8080`. Pass the original `Host` header through (nginx: `proxy_set_header Host $host;`) or add `X-Forwarded-Host`: the server refuses `/ws`, `/whep`, and `/ice` when `Origin` and `Host` differ. Keep `8189/udp` (video) and host UDP (input) reachable. If the proxy is reachable from outside your LAN, require authentication there.
 
-**Away from home without Tailscale** (next release). Forward `8189/udp` to the host and set `PUBLIC_HOST`, optionally with a STUN server in `ICE_URL` so input can use UDP too. Behind carrier-grade NAT or strict firewalls, use a TURN relay in `ICE_URL`. Steps and a coturn example are in [Access from outside your home](https://github.com/seungwook0417/switch2-remote/blob/main/docs/configuration.md#access-from-outside-your-home).
+**Away from home without Tailscale.** Forward `8189/udp` to the host and set `PUBLIC_HOST`, optionally with a STUN server in `ICE_URL` so input can use UDP too. Behind carrier-grade NAT or strict firewalls, use a TURN relay in `ICE_URL`. Steps and a coturn example are in [Access from outside your home](https://github.com/seungwook0417/switch2-remote/blob/main/docs/configuration.md#access-from-outside-your-home).
 
 > **Warning:** There is no login by default. Anyone who can reach port `8080` can watch the screen, send input, change quality, and start re-pairing. Keep it on a trusted LAN or a private tailnet, do not expose the port to the internet, and set `TOKEN` if others share the network.
 
@@ -165,7 +173,9 @@ Ports used: `8080/tcp` (web app, `/ws`, `/whep`), `8189/udp` (WebRTC media), and
 
 ## Install problems
 
-Start with `docker compose run --rm nxbt check` before the first start, and **Settings → Diagnostics** once it runs (next release).
+Start with `docker compose run --rm nxbt check` before the first start, and **Settings → Diagnostics** once it runs.
+
+<img src="https://raw.githubusercontent.com/seungwook0417/switch2-remote/main/docs/images/wiki/fig-troubleshooting.svg" alt="Start with Settings, Diagnostics. Then match the symptom: no picture, the Switch does not see the controller, gamepad not detected, input says WS, audio slightly off, or the check fails while running, each with its fix." width="100%">
 
 | Symptom | What to do |
 |---|---|
