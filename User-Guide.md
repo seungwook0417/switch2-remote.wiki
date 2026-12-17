@@ -298,6 +298,16 @@ Changing the type restarts that seat waiting for registration: open **Change Gri
 
 <img src="https://raw.githubusercontent.com/seungwook0417/switch2-remote/main/docs/images/wiki/fig-seats.svg" alt="Each Bluetooth adapter on the server is one controller on the Switch, up to four seats. Each device or gamepad can drive a different seat; one device can switch seats with the 1P to 4P bar or a shortcut." width="100%">
 
+**Several gamepads** (from v0.6.0)
+
+<img src="https://raw.githubusercontent.com/seungwook0417/switch2-remote/main/docs/images/wiki/fig-multipad.svg" alt="Gamepads get 1P, 2P and 3P in the order they connect. Rumble goes only to the gamepad on that seat. With Follow the Turn on, one idle gamepad moves to the seat that rumbles." width="100%">
+
+- **Seats by themselves:** gamepads get 1P · 2P · 3P in the order they connect, and return to the same seat after a reconnect or a reload. A seat you pick yourself wins, and a seat link keeps its own seat.
+- **Rumble on your turn:** only the gamepad on that seat rumbles.
+- **One gamepad, every seat:** turn on **Settings → Seats → Follow the Turn**. While the gamepad is idle it moves to the seat that rumbles. If a game moves it at the wrong time, the shortcut below moves it back.
+- **No touch to start:** press a gamepad button on the start screen (Chrome, Edge). Other browsers ask for one tap. Moonlight needs none.
+- **Limits:** one Bluetooth adapter on the server per seat. Identical gamepads in a browser are told apart by the order they connected. iPad Safari has no gamepad rumble: use [Moonlight](Moonlight) on an iPad.
+
 - **Several devices:** on the first visit each device asks for a seat and remembers it (**Settings → Slots** changes or resets it). Seats used by other devices are marked.
 - **One device, taking turns:** the **1P–4P** bar at the top center, `[` / `]` on the keyboard, or a gamepad shortcut (`−` + left stick click + `L`/`R`; the help **!** shows it for Xbox, DualSense, and Pro Controller).
 - Each input source (on-screen controller and keyboard, each gamepad) can drive a different seat, so two gamepads in one browser can play 1P and 2P.
