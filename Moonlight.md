@@ -55,7 +55,9 @@ Get it from [moonlight-stream.org](https://moonlight-stream.org) or your app sto
 3. **Type the 4 digits** and press **Pair**.
 4. **You should see** Moonlight leave the PIN screen, and the device appear under **Paired devices**.
 
-**If not:** the PIN was mistyped or is old. Select the server in Moonlight again to get a new PIN, and enter that one.
+**If not:** the PIN was mistyped, or Moonlight had already stopped waiting (its PIN window was closed, or the app was in the background too long). Select the server in Moonlight again. **If Moonlight shows error 400**, select it once more: the host refuses one attempt after an unfinished one. Then enter the new PIN while Moonlight still shows it.
+
+**Tip:** keep Moonlight's PIN window open until you press **Pair**. A second device for the web app is the easy way. On one phone, switch to the browser, enter the PIN, and switch straight back.
 
 ## 5. Connect a gamepad and play
 
