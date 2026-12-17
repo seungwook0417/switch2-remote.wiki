@@ -34,6 +34,7 @@ Both can be on at the same time.
 - **Low-latency video.** 1080p60 with audio, encoded with Intel VAAPI H.264 and Opus and played over WebRTC. On our own wired LAN setup the app measures about 10 ms of video delay and about 1 ms of input delay to the server ([how these are measured](https://github.com/seungwook0417/switch2-remote/blob/main/docs/latency.md)).
 - **A Bluetooth controller with no receiver.** The server emulates a Pro Controller or a sideways Joy-Con L/R with [NXBT](https://github.com/Brikwerk/nxbt). Up to 4 seats, one Bluetooth adapter per seat (experimental).
 - **A physical gamepad, the on-screen touch controller, or the keyboard.** Input goes over a WebRTC DataChannel (UDP) and falls back to a WebSocket by itself.
+- **Several gamepads.** Gamepads take 1P, 2P, 3P in the order they connect and keep their seat, only the gamepad on a seat rumbles, and one gamepad can follow the turn across seats. See [Multiple players](User-Guide#multiple-players).
 - **Rumble and motion.** HD Rumble is passed on to gamepads and phones, shake has a button on every input, and tilt control uses the phone's sensors.
 - **A web app.** Fullscreen PWA in English and Korean. Nothing to install on the client; settings are kept in the browser.
 - **Made for poor networks.** It reconnects by itself, shows a mark when the network is unstable, and has a Controller Only mode that receives no video. Auto quality lowers the preset when packets are lost.

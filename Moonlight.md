@@ -73,8 +73,6 @@ Get it from [moonlight-stream.org](https://moonlight-stream.org) or your app sto
 
 <img src="https://raw.githubusercontent.com/seungwook0417/switch2-remote/main/docs/images/wiki/fig-multipad.svg" alt="Gamepads get 1P, 2P and 3P in the order they connect. Rumble goes only to the gamepad on that seat. With Follow the Turn on, one idle gamepad moves to the seat that rumbles." width="100%">
 
-> From v0.6.0, which is not released yet. On v0.5.0 each gamepad takes the first free seat in the order it connects, and there is no seat shortcut or `TURN_FOLLOW`.
-
 Seats follow the Moonlight controller number: controller 1 takes the first free seat, controller 2 the next, up to the number of Bluetooth adapters on the server. A gamepad that reconnects returns to its seat, and only the gamepad on a seat gets that seat's rumble. Seats that browsers hold are skipped while free ones remain.
 
 - **One gamepad, every seat:** hold `−` + left stick click and press `L` / `R` to change seat, or put `TURN_FOLLOW=1` in `.env` so an idle gamepad moves to the seat that rumbles.
