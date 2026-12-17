@@ -114,7 +114,9 @@ Select the server in Moonlight again for a new PIN and enter it right away.
 Press a button again. Then check `docker compose logs moonlight-bridge`: it must print `nxbt 연결됨` (connected to nxbt) and, after a button press, a line that starts with `패드 연결` (gamepad attached). `TOKEN`, `HOST`, and `PORT` must be the same for both services, which they are when both read the same `.env`.
 
 **The picture is black or says no video.**
-The Switch is asleep or the encoder is not running. Open the web app: if it shows the game, Moonlight will too. Use **Wake Switch** there.
+Open the web app first. If it does not show the game either, the Switch is asleep or the encoder is not running: use **Wake Switch** there.
+
+If the web app shows the game and only Moonlight is black, the host's HEVC (H.265) encoder failed. In 0.5.0 its default setting does not work on some Intel GPUs, such as UHD 630. Update: download the compose file of a newer version and run `docker compose up -d`, which corrects the setting at the next start. Until then, open the Moonlight app's settings and set **Video codec** to **H.264**.
 
 **Start over.**
 `docker compose down`, then `docker volume rm <project>_wolf` removes the host certificate and every pairing.
