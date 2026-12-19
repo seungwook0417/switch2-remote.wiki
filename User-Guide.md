@@ -105,7 +105,7 @@ It appears by itself on touch devices when no gamepad is connected and hides whe
 
 - Multi-touch buttons, an 8-way D-pad you can slide across, two analog sticks, and a **Shake** button at the top center. Input is sent the moment you touch.
 - **Settings → On-screen controller** sets the size (70–140%, default 100%) and opacity (20–100%, default 60%). The slider screen keeps the pad visible while you adjust it.
-- **Edit Button Layout** on the same screen: drag a button, a stick, or the D-pad to move it, tap one to hide it or show it again, then press **Finish Editing** (or `Esc`). **Reset to Default** puts everything back. The layout is saved on this device, separately for landscape and portrait, and the on-screen controller sends no input while you edit.
+- **Edit Button Layout** on the same screen: drag a button, a stick, or the D-pad to move it, tap one to hide it or show it again, then press **Finish Editing** (or `Esc`). **Reset to Default** puts everything back. The layout is saved on this device, separately for landscape and portrait, and the on-screen controller and the keyboard send no input while you edit (a gamepad still does). With a keyboard: `Tab`, arrow keys, `Enter`.
 
 ## Gamepads
 
