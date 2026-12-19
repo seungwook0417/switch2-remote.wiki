@@ -212,7 +212,7 @@ Quality, low-latency encoding, auto quality, controller type, and pairing are ke
 **Settings → Latency & stutter:**
 
 - **Receive buffer:** `Auto` (20 ms on Wi-Fi, 40 ms on cellular), `20 ms` for the lowest delay, or `40 ms` for smoother video on a poor network.
-- **Low-latency encoding** (default on): VAAPI CBR with a small buffer. It falls back by itself if the GPU driver rejects it.
+- **Low-latency encoding** (default on): constant bitrate with a small buffer, on every encoder. It falls back by itself if the encoder rejects it.
 - **Disable A/V sync** (default on): plays the sound separately so the browser does not hold video back for lip sync. Sound can drift slightly; turn it off if that bothers you.
 
 **Stats overlay** (settings home) shows live numbers every second: resolution, FPS, bitrate, decoder, RTT, jitter, buffer delay, packet loss, decode and display delay, freezes, dropped frames, NACK and PLI, buffer target and network type, input path and RTT, and A/V sync.

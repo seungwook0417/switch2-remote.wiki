@@ -13,8 +13,8 @@ Switch 2 옆에 서버를 꾸리고 폰·태블릿·PC에서 페이지를 여는
 | 필수 | Nintendo Switch 2 + 독 | HDMI 출력을 위해 독(TV) 모드 |
 | 필수 | HDMI 캡처카드 | 1080p60을 내는 UVC 장치, **USB 3 포트**에 연결. 확인한 제품: Genki ShadowCast 3 Pro |
 | 필수 | 블루투스 어댑터 | 내장 또는 BlueZ 호환 USB 동글, Switch에서 몇 미터 안. 확인한 제품: Intel AX201 |
-| 필수 | Docker Compose가 되는 리눅스 호스트 | Switch 옆에 늘 켜 두는 **x86-64** 기기. arm64 이미지는 없습니다. 확인한 환경: Ubuntu, Intel i7-10700 |
-| 권장 | VAAPI가 되는 Intel 내장 GPU | 하드웨어 H.264 인코딩(compose 파일은 `iHD` 드라이버 사용). 다른 기기는 [Intel GPU가 없을 때](https://github.com/seungwook0417/switch2-remote/blob/main/docs/configuration.ko.md#intel-gpu가-없을-때) 참고(검증 안 됨) |
+| 필수 | Docker Compose가 되는 리눅스 호스트 | Switch 옆에 늘 켜 두는 **x86-64** 또는 **arm64** 기기. arm64는 실제 기기에서 검증하지 않았고 Moonlight 프로필을 쓸 수 없습니다. 확인한 환경: Ubuntu, Intel i7-10700 |
+| 권장 | H.264 인코딩이 되는 GPU | Intel 내장 GPU(검증), AMD, NVIDIA. 인코더가 스스로 고르며, GPU가 없으면 CPU로 인코딩합니다(x264). [영상 인코더](https://github.com/seungwook0417/switch2-remote/blob/main/docs/configuration.ko.md#영상-인코더) 참고 |
 | 권장 | HTTPS | 실물 패드, 화면 꺼짐 방지, 기울이기 조작에 브라우저가 요구. [HTTPS와 원격 접속](#https와-원격-접속) 참고 |
 | 선택 | 확장 광고를 지원하는 블루투스 5.0 어댑터 | [Switch 깨우기](User-Guide-ko#switch-2-깨우기)에만 필요 |
 | 선택 | 블루투스 어댑터 추가 | 사람 하나에 하나, 최대 4개(실험적). ASUS USB-BT400 권장, [여러 명 플레이](User-Guide-ko#여러-명-플레이) 참고 |
@@ -47,7 +47,7 @@ iPad에서 DualSense를 쓰려면 iPadOS 14.5 이상이 필요합니다.
 
 ## 미리 빌드한 이미지로 설치
 
-x86-64 이미지가 GitHub Container Registry에 올라가 있어 저장소를 받거나 빌드할 필요가 없습니다.
+x86-64 · arm64 이미지가 GitHub Container Registry에 올라가 있어 저장소를 받거나 빌드할 필요가 없습니다.
 
 <img src="https://raw.githubusercontent.com/seungwook0417/switch2-remote/main/docs/images/wiki/fig-install-steps.ko.svg" alt="compose.yml과 .env를 받고, 필요하면 .env에 장치를 적고, 환경을 점검하고, 실행하고, Switch에서 페어링한 뒤 8080 포트의 페이지를 엽니다." width="100%">
 
@@ -76,7 +76,7 @@ x86-64 이미지가 GitHub Container Registry에 올라가 있어 저장소를 �
 
    다른 사람이 서버에 닿을 수 있으면 `TOKEN`도 여기에 넣습니다.
 
-3. **환경 점검.** 블루투스, 캡처카드, VAAPI(있으면 Tailscale도)를 확인합니다. 같은 장치를 쓰므로 서비스를 멈춘 상태에서 실행하세요.
+3. **환경 점검.** 블루투스, 캡처카드, GPU(있으면 Tailscale도)를 확인합니다. 같은 장치를 쓰므로 서비스를 멈춘 상태에서 실행하세요.
 
    ```sh
    docker compose run --rm nxbt check
@@ -120,7 +120,8 @@ Docker Compose는 같은 폴더의 `.env`를 읽습니다. 모든 값에 기본�
 |---|---|---|
 | `VIDEO_DEVICE` | `/dev/video0` | V4L2 캡처 장치 |
 | `AUDIO_DEVICE` | `hw:CARD=S3,DEV=0` | ALSA 캡처 장치(`arecord -l`) |
-| `VAAPI_DEVICE` | `/dev/dri/renderD128` | Intel VAAPI 렌더 노드 |
+| `ENCODER` | `auto` | H.264 인코더: `auto`(VAAPI → NVENC → x264), `vaapi`, `nvenc`, `x264` |
+| `VAAPI_DEVICE` | `/dev/dri/renderD128` | VAAPI 렌더 노드(Intel, AMD) |
 | `CAPTURE_FORMAT` | `auto` | `auto`는 1080p60에서 `nv12` → `yuyv422` → `mjpeg` 순으로 시험해 결과를 기억. 하나를 지정할 수도 있음 |
 | `HOST` | `0.0.0.0` | 웹 앱이 듣는 주소. 로컬 리버스 프록시나 Tailscale 로만 열 때는 `127.0.0.1` |
 | `PORT` | `8080` | 웹 앱, `/ws`, `/whep` 포트 |
@@ -198,7 +199,7 @@ tailnet 안의 어느 기기에서든 `https://<호스트>.<tailnet>.ts.net`을 
 |---|---|
 | 스택이 돌고 있을 때 `nxbt check` 실패 | 어댑터와 캡처카드는 한 프로세스만 쓸 수 있습니다. 먼저 `docker compose down` |
 | 화면이 안 나옴 | 캡처카드를 USB 3 포트에 꽂으세요. `v4l2-ctl --list-devices`, `arecord -l`로 확인해 `VIDEO_DEVICE` / `AUDIO_DEVICE` 설정 |
-| VAAPI 점검 실패 | `/dev/dri/renderD128`에 `iHD` 드라이버가 도는 Intel GPU가 필요합니다(다르면 `VAAPI_DEVICE`). 없으면 [Intel GPU가 없을 때](https://github.com/seungwook0417/switch2-remote/blob/main/docs/configuration.ko.md#intel-gpu가-없을-때) 참고 |
+| 점검에서 VAAPI가 건너뜀으로 나오거나 영상이 끊김 | Intel VAAPI가 없으면 인코더가 NVENC나 CPU(x264)를 씁니다. 지금 쓰는 인코더는 **설정 → 진단**에 나옵니다. NVIDIA 설정과 CPU 인코딩의 한계는 [영상 인코더](https://github.com/seungwook0417/switch2-remote/blob/main/docs/configuration.ko.md#영상-인코더) 참고 |
 | Switch가 컨트롤러를 못 찾음 | 어댑터를 몇 미터 안에 두세요. **컨트롤러 잡는 방법/순서 변경**을 열고 **설정 → 컨트롤러 → 다시 페어링**(또는 `PAIR=1 docker compose up -d`) 뒤 **L+R** |
 | 호스트의 다른 블루투스 기기가 끊김 | 정상입니다. `nxbt`가 어댑터를 독점합니다. 전용 어댑터나 호스트를 쓰세요 |
 | 패드가 안 잡힘 | HTTPS로 열고 패드 버튼을 눌러 깨우세요 |

@@ -13,8 +13,8 @@ This page covers setting up the server next to the Switch 2 and opening the page
 | Required | Nintendo Switch 2 + dock | Docked (TV) mode, for HDMI output |
 | Required | HDMI capture card | UVC device with 1080p60 output, on a **USB 3 port**. Tested: Genki ShadowCast 3 Pro |
 | Required | Bluetooth adapter | Built in, or a BlueZ-compatible USB dongle within a few meters of the Switch. Tested: Intel AX201 |
-| Required | Linux host with Docker Compose | An always-on **x86-64** machine next to the Switch. There is no arm64 image. Tested: Ubuntu, Intel i7-10700 |
-| Recommended | Intel iGPU with VAAPI | Hardware H.264 encoding (the compose file uses the `iHD` driver). For other machines see [Without an Intel GPU](https://github.com/seungwook0417/switch2-remote/blob/main/docs/configuration.md#without-an-intel-gpu) (untested) |
+| Required | Linux host with Docker Compose | An always-on **x86-64** or **arm64** machine next to the Switch. arm64 is not tested on real hardware and cannot run the Moonlight profile. Tested: Ubuntu, Intel i7-10700 |
+| Recommended | GPU with H.264 encoding | Intel iGPU (tested), AMD, or NVIDIA. The encoder picks it by itself; without a GPU the CPU encodes (x264). See [Video Encoder](https://github.com/seungwook0417/switch2-remote/blob/main/docs/configuration.md#video-encoder) |
 | Recommended | HTTPS | Needed by browsers for physical gamepads, screen wake lock, and tilt control. See [HTTPS and remote access](#https-and-remote-access) |
 | Optional | Bluetooth 5.0 adapter with extended advertising | Only for [Wake Switch](User-Guide#wake-the-switch-2) |
 | Optional | More Bluetooth adapters | One per extra player, up to 4 (experimental). The ASUS USB-BT400 is recommended; see [Multiple players](User-Guide#multiple-players) |
@@ -47,7 +47,7 @@ A DualSense on an iPad needs iPadOS 14.5 or later.
 
 ## Install with the prebuilt images
 
-Images for x86-64 are published to the GitHub Container Registry, so there is nothing to clone or build.
+Images for x86-64 and arm64 are published to the GitHub Container Registry, so there is nothing to clone or build.
 
 <img src="https://raw.githubusercontent.com/seungwook0417/switch2-remote/main/docs/images/wiki/fig-install-steps.svg" alt="Download compose.yml and .env, set devices in .env if needed, run the environment check, start the stack, pair on the Switch, and open the page on port 8080." width="100%">
 
@@ -76,7 +76,7 @@ Images for x86-64 are published to the GitHub Container Registry, so there is no
 
    Set `TOKEN` there too when anyone else can reach the server.
 
-3. **Check the environment.** This tests Bluetooth, the capture card, and VAAPI (and Tailscale, if present). Run it while the services are stopped, because it needs the same devices.
+3. **Check the environment.** This tests Bluetooth, the capture card, and the GPU (and Tailscale, if present). Run it while the services are stopped, because it needs the same devices.
 
    ```sh
    docker compose run --rm nxbt check
@@ -120,7 +120,8 @@ Docker Compose reads `.env` from the same folder. The `.env` you downloaded ([`.
 |---|---|---|
 | `VIDEO_DEVICE` | `/dev/video0` | V4L2 capture device |
 | `AUDIO_DEVICE` | `hw:CARD=S3,DEV=0` | ALSA capture device (`arecord -l`) |
-| `VAAPI_DEVICE` | `/dev/dri/renderD128` | Intel VAAPI render node |
+| `ENCODER` | `auto` | H.264 encoder: `auto` (VAAPI → NVENC → x264), `vaapi`, `nvenc`, or `x264` |
+| `VAAPI_DEVICE` | `/dev/dri/renderD128` | VAAPI render node (Intel, AMD) |
 | `CAPTURE_FORMAT` | `auto` | `auto` tries `nv12`, `yuyv422`, then `mjpeg` at 1080p60 and remembers the result; or force one of them |
 | `HOST` | `0.0.0.0` | Address the web app listens on. Use `127.0.0.1` when only a local reverse proxy or Tailscale should reach it |
 | `PORT` | `8080` | Port for the web app, `/ws`, and `/whep` |
@@ -198,7 +199,7 @@ Start with `docker compose run --rm nxbt check` before the first start, and **Se
 |---|---|
 | `nxbt check` fails while the stack is running | The adapter and the capture card can only be used by one process. Run `docker compose down` first |
 | No picture | Plug the capture card into a USB 3 port. Check `v4l2-ctl --list-devices` and `arecord -l` and set `VIDEO_DEVICE` / `AUDIO_DEVICE` |
-| VAAPI check fails | The host needs an Intel GPU with the `iHD` driver at `/dev/dri/renderD128` (or set `VAAPI_DEVICE`). Without one, see [Without an Intel GPU](https://github.com/seungwook0417/switch2-remote/blob/main/docs/configuration.md#without-an-intel-gpu) |
+| Check says VAAPI is skipped, or the video stutters | Without Intel VAAPI the encoder uses NVENC or the CPU (x264). **Settings → Diagnostics** shows the encoder in use. For NVIDIA setup and CPU limits see [Video Encoder](https://github.com/seungwook0417/switch2-remote/blob/main/docs/configuration.md#video-encoder) |
 | The Switch does not see the controller | Keep the adapter within a few meters. Open **Change Grip/Order**, then **Settings → Controller → Re-pair** (or `PAIR=1 docker compose up -d`), and press **L+R** |
 | Other Bluetooth devices on the host disconnect | Expected: `nxbt` takes the adapter over. Use a dedicated adapter or host |
 | Gamepad not detected | Open the page over HTTPS and press a button on the gamepad to wake it |
