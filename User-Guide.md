@@ -167,7 +167,8 @@ The server decodes the Switch's HD Rumble and maps the low band to the strong mo
 
 - **Shake** (a 6 Hz shake while held): `−` + `R3` or the DualSense touchpad click on a gamepad, the **Shake** button on the on-screen controller, or `M` on the keyboard.
 - **Tilt control:** **Settings → Motion → Tilt device to control** (HTTPS, default off) sends the phone's or tablet's accelerometer and gyroscope as Pro Controller motion. **Calibrate zero** sets your current angle as level. On Android the screen locks to landscape while it is on; on iOS, turn on Orientation Lock in Control Center.
-- A gamepad's own gyro cannot be read by browsers. Axis directions and sensitivity are still being tuned on real hardware.
+- **Gamepad gyro:** in Chrome or Edge on a PC or Mac, **Settings → Motion → Connect gamepad gyro** reads the gyro of a DualSense, DualShock 4 or Switch Pro Controller and sends it to that gamepad's seat. Put the gamepad down for a second to set its zero point. iPad and iPhone browsers, Firefox and Chrome on Android cannot do this: on an iPad, connect with [Moonlight](Moonlight) to use the DualSense gyro.
+- Axis directions and sensitivity are still being tuned on real hardware; gamepad gyro is not yet checked with real controllers.
 
 ## Settings
 
