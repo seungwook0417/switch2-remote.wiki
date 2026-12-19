@@ -95,7 +95,7 @@ Seats follow the Moonlight controller number: controller 1 takes the first free 
 - **Access:** PIN pairing per device instead of an address or a link. There is no watch-only mode.
 - **Buttons:** remapped in the web app, not in Moonlight: **Settings → Moonlight Pairing → Button remapping**, per controller number, with **Match Xbox letters** to swap A/B and X/Y in one press. Capture works only if the gamepad shows up as a Nintendo type.
 - **Motion:** the gyro of a gamepad such as a DualSense, experimental.
-- **Video:** resolution, frame rate, and bitrate come from Moonlight's settings. The quality preset in the web app is still the upper limit. H.264 is tested.
+- **Video:** it depends on **Video codec** in the Moonlight app's settings. With **H.264** the server sends its picture as it is, with no second encode: less delay and no extra quality loss, but the resolution and bitrate are those of the quality preset in the web app (Moonlight's own values are ignored), and after packet loss the picture can freeze for up to 2 seconds. With **HEVC** (what the automatic setting usually picks) the server encodes again for Moonlight: Moonlight's resolution and bitrate apply and lost frames recover at once. Pick H.264 on a good network, HEVC on one that drops packets.
 
 ## If it does not work
 
