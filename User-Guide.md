@@ -105,6 +105,7 @@ It appears by itself on touch devices when no gamepad is connected and hides whe
 
 - Multi-touch buttons, an 8-way D-pad you can slide across, two analog sticks, and a **Shake** button at the top center. Input is sent the moment you touch.
 - **Settings → On-screen controller** sets the size (70–140%, default 100%) and opacity (20–100%, default 60%). The slider screen keeps the pad visible while you adjust it.
+- **Edit Button Layout** on the same screen: drag a button, a stick, or the D-pad to move it, tap one to hide it or show it again, then press **Finish Editing** (or `Esc`). **Reset to Default** puts everything back. The layout is saved on this device, separately for landscape and portrait, and the on-screen controller sends no input while you edit.
 
 ## Gamepads
 
@@ -189,7 +190,7 @@ The gear button opens settings. The first screen holds what you change most; eve
 | Display & language | Fullscreen on start, Visual rumble feedback, Language (Korean/English) |
 | Share Links | Only with `TOKEN` set, for the admin |
 | Moonlight Pairing | Only with the `moonlight` profile, for the admin: enter a PIN, see paired devices, unpair. See [Moonlight](Moonlight) |
-| Diagnostics | Status of every part, Copy Diagnostics |
+| Diagnostics | Status of every part, Copy Diagnostics, Download Log Bundle |
 
 <img src="https://raw.githubusercontent.com/seungwook0417/switch2-remote/main/docs/images/settings-fold-open.webp" alt="Settings home in a single column on an unfolded foldable" width="320">
 
@@ -233,6 +234,8 @@ Two lines show delay in milliseconds:
 They leave out capture and encoding on the server, the display's own delay, and Bluetooth to the Switch (about 8–16 ms), so treat them as a lower bound and a way to compare networks and settings. To measure the whole path with a phone's slow-motion camera, see [Measuring latency](https://github.com/seungwook0417/switch2-remote/blob/main/docs/latency.md).
 
 **Copy Diagnostics** copies the list as text for a bug report. It contains no addresses, IPs, or tokens. Over plain `http://`, where the browser blocks the clipboard, the text is shown for copying by hand.
+
+**Download Log Bundle** saves one zip file for a bug report: the diagnostics as JSON, the `nxbt` server's recent log (up to 2000 lines), and the encoder, mediamtx, and Moonlight state that `nxbt` can see. Tokens, TURN address and credentials, MAC addresses, the address you opened the page with, and public IPs are hidden. Admin only. Logs of the other containers are not in it: run `docker compose logs --tail 200 encoder` (or `mediamtx`, `moonlight-bridge`, `wolf`) on the host.
 
 ## Controller Only mode
 
@@ -281,6 +284,7 @@ Only when the server has `TOKEN` set and you opened the page with it (you are th
 
 - Pick the type, create the link, and copy it. Each link has its own random token; the list shows only its last 4 characters.
 - The server checks the role on every request: input, quality, pairing, reconnect, wake, and Diagnostics are refused for link users.
+- **Expires:** pick 1 hour, 24 hours, 7 days, or Never (the default) when you create a link. The list shows the time left. At that time the server deletes the link and disconnects everyone using it. The server's clock decides.
 - **Delete** disconnects everyone using that link. Links survive restarts; up to 32.
 - Do not open a friend's link in your own admin browser: it replaces your stored admin token.
 - A watcher's poor connection never lowers the quality for the players.
