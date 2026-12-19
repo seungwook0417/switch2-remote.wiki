@@ -188,7 +188,7 @@ The gear button opens settings. The first screen holds what you change most; eve
 | Keyboard | Keyboard input on/off, a drawing of the keyboard with each key's button |
 | Button remapping | One row per Switch button |
 | Latency & stutter | Receive buffer, Low-latency encoding, Disable A/V sync |
-| Display & language | Fullscreen on start, Visual rumble feedback, Language (Korean/English) |
+| Display & language | Fullscreen on start, Visual rumble feedback, Sharpen (off by default: makes a soft low-quality picture crisper, with a strength slider; the picture can show up to one screen refresh later), Language (Korean/English) |
 | Share Links | Only with `TOKEN` set, for the admin |
 | Moonlight Pairing | Only with the `moonlight` profile, for the admin: enter a PIN, see paired devices, unpair. See [Moonlight](Moonlight) |
 | Diagnostics | Status of every part, Copy Diagnostics, Download Log Bundle |
