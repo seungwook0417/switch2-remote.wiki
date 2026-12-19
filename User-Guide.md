@@ -54,7 +54,7 @@ Only when the server has two or more Bluetooth adapters. With one adapter everyo
 ### 6. Change the quality
 
 - **Press:** the gear, then **Quality preset**, and pick one.
-- **You see:** the picture pauses for 1 to 3 seconds and returns in the new quality.
+- **You see:** the picture changes to the new quality after about a second, without a pause. (When the server encodes on the CPU, it pauses for 1 to 3 seconds instead.)
 - **If it stutters:** leave **Auto quality** on, and try **Latency & stutter → Receive buffer → 40 ms**. More in [Video quality](#video-quality-and-auto-quality).
 
 ### 7. Invite a friend
@@ -201,7 +201,7 @@ Quality, low-latency encoding, auto quality, controller type, and pairing are ke
 
 ## Video quality and auto quality
 
-**Quality preset** (settings home): `1080p 60fps · 10Mbps` (default), `1080p 60fps · 6Mbps`, `720p 60fps · 5Mbps`, or `720p 30fps · 2.5Mbps`. A change restarts the encoder, so the video pauses for 1–3 seconds.
+**Quality preset** (settings home): `1080p 60fps · 10Mbps` (default), `1080p 60fps · 6Mbps`, `720p 60fps · 5Mbps`, or `720p 30fps · 2.5Mbps`. With a GPU encoder a change does not pause the video; when the server encodes on the CPU (x264), the encoder restarts and the video pauses for 1–3 seconds.
 
 <img src="https://raw.githubusercontent.com/seungwook0417/switch2-remote/main/docs/images/wiki/fig-auto-quality.svg" alt="When packet loss of 2% or more or a round-trip time of 150 ms or more lasts 15 seconds, auto quality lowers the preset one step. After 60 stable seconds it raises one step, never above the preset you picked." width="100%">
 
