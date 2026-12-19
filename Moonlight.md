@@ -65,7 +65,7 @@ Get it from [moonlight-stream.org](https://moonlight-stream.org) or your app sto
 2. **Start the app Switch 2** in Moonlight.
 3. **You should see** the Switch screen. Press a button: the gamepad joins on the first press, and that press already reaches the Switch. If nothing happens, press once more.
 
-**Buttons** follow position, as on a Switch: the bottom button is **B**, the right one **A**. HOME is the gamepad's guide button (PS, Xbox, or HOME), where the app and the system pass it on.
+**Buttons** follow position, as on a Switch: the bottom button is **B**, the right one **A**. To use the letters printed on an Xbox gamepad instead, open **Settings → Moonlight Pairing → Button remapping** in the web app and press **Match Xbox letters**. HOME is the gamepad's guide button (PS, Xbox, or HOME), where the app and the system pass it on.
 
 **To stop,** quit the session in Moonlight. On a PC that is `Ctrl+Alt+Shift+Q`.
 
@@ -93,7 +93,7 @@ Seats follow the Moonlight controller number: controller 1 takes the first free 
 - **Rumble:** two-motor rumble instead of HD rumble.
 - **Touch:** Moonlight's own overlay instead of our on-screen controller. Keyboard and mouse are not sent to the Switch.
 - **Access:** PIN pairing per device instead of an address or a link. There is no watch-only mode.
-- **Buttons:** no remapping. Capture works only if the gamepad shows up as a Nintendo type.
+- **Buttons:** remapped in the web app, not in Moonlight: **Settings → Moonlight Pairing → Button remapping**, per controller number, with **Match Xbox letters** to swap A/B and X/Y in one press. Capture works only if the gamepad shows up as a Nintendo type.
 - **Motion:** the gyro of a gamepad such as a DualSense, experimental.
 - **Video:** resolution, frame rate, and bitrate come from Moonlight's settings. The quality preset in the web app is still the upper limit. H.264 is tested.
 
