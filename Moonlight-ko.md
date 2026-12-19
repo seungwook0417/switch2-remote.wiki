@@ -63,7 +63,7 @@
 
 1. Moonlight를 돌리는 기기에 **패드를 연결합니다**(USB나 블루투스). 폰에서는 Moonlight의 화면 컨트롤러를 써도 됩니다.
 2. Moonlight에서 **앱 Switch 2를 시작합니다.**
-3. **이렇게 보입니다:** 스위치 화면이 나옵니다. 버튼을 누릅니다. 패드는 첫 입력 때 붙으므로 아주 짧은 첫 입력은 빠질 수 있습니다. 한 번 더 누르세요.
+3. **이렇게 보입니다:** 스위치 화면이 나옵니다. 버튼을 누릅니다. 패드는 첫 입력 때 붙고, 그 입력부터 Switch로 전달됩니다. 반응이 없으면 한 번 더 누르세요.
 
 **버튼**은 스위치처럼 위치를 따릅니다. 아래 버튼이 **B**, 오른쪽이 **A**입니다. HOME은 패드의 가이드 버튼(PS, Xbox, HOME)이고, 앱과 시스템이 넘겨줄 때 됩니다.
 
@@ -99,24 +99,6 @@
 
 ## 안 될 때
 
-**Moonlight가 서버를 못 찾습니다.**
-`docker compose ps`에 `wolf`가 있는지 보고, 주소로 호스트를 추가합니다. 기기와 서버가 같은 LAN이나 tailnet에 있어야 합니다.
-
-**설정에 Moonlight 페어링 줄이 없습니다.**
-서버를 프로필 없이 시작했거나, 관리자가 아닙니다. `.env`를 확인하고 `docker compose up -d`를 실행한 뒤 `?k=<토큰>`을 붙인 주소로 엽니다.
-
-**요청이 안 뜨거나 페어링이 끝나지 않습니다.**
-Moonlight에서 서버를 다시 골라 새 PIN을 받고 바로 넣습니다.
-
-**화면은 나오는데 패드가 안 먹습니다.**
-버튼을 한 번 더 누릅니다. 그래도 안 되면 `docker compose logs moonlight-bridge`를 봅니다. `nxbt 연결됨`이 있고, 버튼을 누른 뒤 `패드 연결`로 시작하는 줄이 나와야 합니다. `TOKEN` · `HOST` · `PORT`는 두 서비스가 같아야 하고, 같은 `.env`를 읽으면 같습니다.
-
-**화면이 검거나 영상이 없다고 나옵니다.**
 먼저 웹 앱을 열어 보세요. 거기서도 게임이 안 보이면 스위치가 절전 중이거나 인코더가 돌지 않는 것입니다. 절전이면 웹 앱의 **스위치 깨우기**를 누릅니다.
 
-웹 앱에서는 게임이 보이는데 Moonlight만 검다면 호스트의 HEVC(H.265) 인코더가 실패한 것입니다. 0.5.0에서는 기본 설정이 UHD 630 같은 일부 Intel GPU에서 동작하지 않습니다. 업데이트하세요. 새 버전의 compose 파일을 받아 `docker compose up -d`를 실행하면 다음 시작 때 설정이 고쳐집니다. 그 전에는 Moonlight 앱 설정에서 **비디오 코덱**을 **H.264**로 바꿉니다.
-
-**처음부터 다시.**
-`docker compose down` 뒤 `docker volume rm <프로젝트>_wolf`를 실행하면 호스트 인증서와 페어링이 모두 지워집니다.
-
-더 보기: 저장소의 [Moonlight로 연결](https://github.com/seungwook0417/switch2-remote/blob/main/docs/configuration.ko.md#moonlight로-연결-선택)과 [문제 해결](https://github.com/seungwook0417/switch2-remote/blob/main/docs/troubleshooting.ko.md).
+나머지는 저장소 한 곳에 모아 두었습니다. **[Moonlight로 연결: 안 될 때](https://github.com/seungwook0417/switch2-remote/blob/main/docs/configuration.ko.md#안-될-때)**: 서버가 안 보임, 페어링 요청이 안 뜸, 페어링이 끝나지 않거나 오류 400, Moonlight만 화면이 검음, 패드가 안 먹음, 처음부터 다시 하는 방법.

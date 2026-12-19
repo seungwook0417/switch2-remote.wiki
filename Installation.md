@@ -23,7 +23,7 @@ Things to know before you pick the host:
 
 - The `nxbt` container runs its own `bluetoothd` and takes the adapter over completely. Other Bluetooth devices on that host disconnect, so use a dedicated host or adapter.
 - `nxbt` runs with `network_mode: host` and `privileged: true` so it can reach the Bluetooth HCI socket.
-- You do not need a third-party controller adapter, an HDMI dummy plug, or Moonlight/Sunshine.
+- You do not need a third-party controller adapter, an HDMI dummy plug, or a gaming PC running Sunshine. Moonlight is optional and its host runs in the same stack: see [Moonlight](#moonlight-optional).
 
 ### Client side
 
@@ -82,7 +82,7 @@ Images for x86-64 are published to the GitHub Container Registry, so there is no
    docker compose run --rm nxbt check
    ```
 
-   Each line reads `[OK]`, `[FAIL]`, or `[SKIP]`, and the last line is `RESULT: PASS` or `RESULT: FAIL`.
+   Each line reads `[OK]`, `[FAIL]`, `[WAIT]` (hardware not plugged in yet), or `[SKIP]`, and the last line is `RESULT: PASS` or `RESULT: FAIL`.
 
 4. **Start.**
 
@@ -131,6 +131,7 @@ Docker Compose reads `.env` from the same folder. The `.env` you downloaded ([`.
 | `ICE_USERNAME`, `ICE_PASSWORD` | (unset) | Credentials for a TURN server in `ICE_URL`. |
 | `PUBLIC_HOST` | (unset) | Your router's public IP or DNS name when you forward `8189/udp`. |
 | `COMPOSE_PROFILES` | (unset) | `moonlight` also starts the Moonlight host. See [Moonlight](Moonlight) |
+| `TURN_FOLLOW` | (unset) | `1` lets one idle Moonlight gamepad move to the seat that rumbles |
 
 The full table, with volumes and ports, is in [Configuration](https://github.com/seungwook0417/switch2-remote/blob/main/docs/configuration.md#environment-variables).
 

@@ -29,6 +29,9 @@ Switch는 휴대용 기기지만 한 대뿐입니다. 집의 독에 두면 어�
 
 둘을 함께 켜 둘 수 있습니다.
 
+> **추천 구성: iPad + DualSense.** 컨트롤러를 iPad에 페어링하고, Safari에서 HTTPS 주소로 페이지를 연 뒤, 아무 버튼이나 누릅니다.
+> 순서, 버튼 대응, 한계: [iPad + DualSense](User-Guide-ko#ipad--dualsense추천).
+
 ## 특징
 
 - **저지연 영상.** 1080p60 영상과 소리를 Intel VAAPI H.264와 Opus로 인코딩해 WebRTC로 재생합니다. 유선 LAN인 저희 환경에서 앱이 잰 값은 영상 지연 약 10 ms, 서버까지 입력 지연 약 1 ms입니다([재는 방법](https://github.com/seungwook0417/switch2-remote/blob/main/docs/latency.ko.md)).
@@ -58,7 +61,7 @@ Switch는 휴대용 기기지만 한 대뿐입니다. 집의 독에 두면 어�
 
 <p align="center"><img src="https://raw.githubusercontent.com/seungwook0417/switch2-remote/main/docs/images/wiki/architecture.ko.svg" alt="영상: Switch 2 HDMI → 캡처카드 → encoder 컨테이너 → mediamtx → WebRTC로 브라우저. 입력: 브라우저가 UDP DataChannel이나 WebSocket으로 nxbt 컨테이너에 보내고, nxbt가 블루투스 컨트롤러로 Switch에 전달. 진동은 반대 방향." width="100%"></p>
 
-`compose.yml` 하나가 컨테이너 세 개를 띄웁니다. `encoder`는 ffmpeg로 캡처·인코딩, `mediamtx`는 WebRTC(WHEP)로 영상 송출, `nxbt`는 웹 앱·입력 중계·블루투스 컨트롤러를 맡습니다. 서비스, NXBT 패치, 파일 구성은 [아키텍처](https://github.com/seungwook0417/switch2-remote/blob/main/docs/architecture.ko.md)에 있습니다.
+`compose.yml` 하나가 컨테이너 세 개를 띄웁니다. `encoder`는 ffmpeg로 캡처·인코딩, `mediamtx`는 WebRTC(WHEP)로 영상 송출, `nxbt`는 웹 앱·입력 중계·블루투스 컨트롤러를 맡습니다. `COMPOSE_PROFILES=moonlight`를 켜면 둘이 더 뜹니다(그림에는 없음): Moonlight 호스트인 `wolf`와, 그 패드를 `nxbt`로 넘기는 `moonlight-bridge`입니다. 그 경로는 [Moonlight](Moonlight-ko) 페이지 그림에 있습니다. 서비스, NXBT 패치, 파일 구성은 [아키텍처](https://github.com/seungwook0417/switch2-remote/blob/main/docs/architecture.ko.md)에 있습니다.
 
 ## 다음으로
 

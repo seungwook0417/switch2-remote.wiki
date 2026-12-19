@@ -63,7 +63,7 @@ Get it from [moonlight-stream.org](https://moonlight-stream.org) or your app sto
 
 1. **Connect a gamepad** to the device that runs Moonlight (USB or Bluetooth). On a phone you can use Moonlight's own on-screen controls instead.
 2. **Start the app Switch 2** in Moonlight.
-3. **You should see** the Switch screen. Press a button: the gamepad joins on the first press, so the very first short press can be missed. Press again.
+3. **You should see** the Switch screen. Press a button: the gamepad joins on the first press, and that press already reaches the Switch. If nothing happens, press once more.
 
 **Buttons** follow position, as on a Switch: the bottom button is **B**, the right one **A**. HOME is the gamepad's guide button (PS, Xbox, or HOME), where the app and the system pass it on.
 
@@ -99,24 +99,6 @@ Seats follow the Moonlight controller number: controller 1 takes the first free 
 
 ## If it does not work
 
-**Moonlight does not find the server.**
-Check `docker compose ps` for `wolf`, then add the host by its address. The device and the server must be on the same LAN or tailnet.
-
-**There is no Moonlight Pairing row in Settings.**
-The server was started without the profile, or you are not the admin. Check `.env`, run `docker compose up -d`, and open the page with `?k=<token>`.
-
-**No request shows up, or pairing does not finish.**
-Select the server in Moonlight again for a new PIN and enter it right away.
-
-**The picture shows but the gamepad does nothing.**
-Press a button again. Then check `docker compose logs moonlight-bridge`: it must print `nxbt 연결됨` (connected to nxbt) and, after a button press, a line that starts with `패드 연결` (gamepad attached). `TOKEN`, `HOST`, and `PORT` must be the same for both services, which they are when both read the same `.env`.
-
-**The picture is black or says no video.**
 Open the web app first. If it does not show the game either, the Switch is asleep or the encoder is not running: use **Wake Switch** there.
 
-If the web app shows the game and only Moonlight is black, the host's HEVC (H.265) encoder failed. In 0.5.0 its default setting does not work on some Intel GPUs, such as UHD 630. Update: download the compose file of a newer version and run `docker compose up -d`, which corrects the setting at the next start. Until then, open the Moonlight app's settings and set **Video codec** to **H.264**.
-
-**Start over.**
-`docker compose down`, then `docker volume rm <project>_wolf` removes the host certificate and every pairing.
-
-More: [Connect with Moonlight](https://github.com/seungwook0417/switch2-remote/blob/main/docs/configuration.md#connect-with-moonlight-optional) and [Troubleshooting](https://github.com/seungwook0417/switch2-remote/blob/main/docs/troubleshooting.md) in the repository.
+Everything else is in one place in the repository, **[Connect with Moonlight: If it does not work](https://github.com/seungwook0417/switch2-remote/blob/main/docs/configuration.md#if-it-does-not-work)**: the server is not found, no pairing request, pairing does not finish or shows error 400, a black screen in Moonlight only, a gamepad that does nothing, and how to start over.

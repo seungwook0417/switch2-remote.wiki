@@ -29,6 +29,9 @@ A Switch is a handheld, but there is only one of it. Docked at home, it can be p
 
 Both can be on at the same time.
 
+> **Recommended setup: iPad + DualSense.** Pair the controller with the iPad, open the page in Safari over HTTPS, and press any button.
+> Steps, button mapping, and limits: [iPad + DualSense](User-Guide#ipad--dualsense-recommended).
+
 ## Features
 
 - **Low-latency video.** 1080p60 with audio, encoded with Intel VAAPI H.264 and Opus and played over WebRTC. On our own wired LAN setup the app measures about 10 ms of video delay and about 1 ms of input delay to the server ([how these are measured](https://github.com/seungwook0417/switch2-remote/blob/main/docs/latency.md)).
@@ -56,7 +59,7 @@ Both can be on at the same time.
 
 <p align="center"><img src="https://raw.githubusercontent.com/seungwook0417/switch2-remote/main/docs/images/wiki/architecture.svg" alt="Video path: Switch 2 HDMI to a capture card, the encoder container, mediamtx, and WebRTC to the browser. Input path: the browser sends input over a UDP DataChannel or WebSocket to the nxbt container, which reaches the Switch as a Bluetooth controller. Rumble goes the other way." width="100%"></p>
 
-One `compose.yml` runs three containers. `encoder` captures and encodes with ffmpeg, `mediamtx` serves the video over WebRTC (WHEP), and `nxbt` serves the web app, bridges input, and acts as the Bluetooth controller. Services, NXBT patches, and the file layout are in [Architecture](https://github.com/seungwook0417/switch2-remote/blob/main/docs/architecture.md).
+One `compose.yml` runs three containers. `encoder` captures and encodes with ffmpeg, `mediamtx` serves the video over WebRTC (WHEP), and `nxbt` serves the web app, bridges input, and acts as the Bluetooth controller. With `COMPOSE_PROFILES=moonlight`, two more start (not in the drawing): `wolf`, the Moonlight host, and `moonlight-bridge`, which passes its gamepads to `nxbt`; that path is drawn on the [Moonlight](Moonlight) page. Services, NXBT patches, and the file layout are in [Architecture](https://github.com/seungwook0417/switch2-remote/blob/main/docs/architecture.md).
 
 ## Where to go next
 

@@ -14,7 +14,7 @@ New here? Follow these seven steps once. Each one says what to press, what you s
 
 ### 1. Open the page
 
-- **Press:** open `http://<server-ip>:8080` (or your HTTPS address) in a browser, then **Start**.
+- **Press:** open `http://<server-ip>:8080` (or your HTTPS address) in a browser, then **Start**. In Chrome and Edge, any gamepad button starts it too.
 - **You see:** the Switch screen, and a status line at the top left that reads `Switch: Connected`, `Video: Live`.
 - **If not:** `Access token required` means the server has a token: open `http://<server-ip>:8080/?k=<token>` once. A **Wake Switch** button means the console sleeps: go to [step 5](#5-wake-the-switch). For anything else open the gear, then **Diagnostics**; each failing line says what to fix.
 
@@ -39,6 +39,7 @@ New here? Follow these seven steps once. Each one says what to press, what you s
 Only when the server has two or more Bluetooth adapters. With one adapter everyone plays seat 1 and you can skip this.
 
 - **Press:** the first visit asks for a seat: pick one. Later, use the **1P–4P** bar at the top center, or `[` and `]`.
+- **Gamepads:** they get 1P · 2P · 3P by themselves in the order they connect, and the seat prompt closes once a gamepad has its seat.
 - **You see:** your seat is highlighted, and seats used by other devices are marked.
 - **If not:** no seat bar means one adapter. More in [Multiple players](#multiple-players).
 
@@ -77,7 +78,7 @@ Every step, with what you should see and what to do if you do not: **[Moonlight]
 
 ## Start playing
 
-1. Open the server address (`http://<server-ip>:8080`, or your HTTPS address) and press **Start**. Phones and tablets go fullscreen on Start; a PC opens in a window.
+1. Open the server address (`http://<server-ip>:8080`, or your HTTPS address) and press **Start** (in Chrome and Edge, any gamepad button works too). Phones and tablets go fullscreen on Start; a PC opens in a window.
 2. Add the page to the home screen (Safari: Share → Add to Home Screen, Chrome: Install app). It then opens fullscreen like an app.
 3. If the server has an access token, open the address once with `?k=<token>` on each device. The browser keeps the token, so the plain address and the home screen icon work afterwards.
 
@@ -130,7 +131,7 @@ The keyboard works over plain HTTP too. It is ignored while a dialog or text fie
 | `+` / `−` | `=` / `-` | HOME / Capture | `Home` / `End` |
 | Shake | `M` (hold) | Seat prev / next | `[` / `]` |
 
-`Shift+F` or `Alt+Enter` toggles fullscreen. **Settings → Keyboard** turns keyboard input off and shows this table (it follows your remapping).
+`Shift+F` or `Alt+Enter` toggles fullscreen. **Settings → Keyboard** turns keyboard input off and shows these keys as a drawing of the keyboard (it follows your remapping).
 
 ## Button remapping
 
@@ -178,11 +179,11 @@ The gear button opens settings. The first screen holds what you change most; eve
 | Screen | What is there |
 |---|---|
 | Home | Quality preset, Auto quality, Stats overlay, Controller Only, Reconnect Now / Cancel Pairing |
-| Slots | Only with 2 or more adapters: default seat, routing per input source, per-seat type and re-pair |
+| Slots | Only with 2 or more adapters: default seat, routing per input source, Follow the Turn, per-seat type and re-pair |
 | Controller | Controller type, Re-pair, Register Switch Wake, Swap A/B layout, Stick deadzone |
 | Motion | Tilt control, Calibrate zero, How to shake & motion |
 | On-screen controller | Button size, Opacity |
-| Keyboard | Keyboard input on/off, key table |
+| Keyboard | Keyboard input on/off, a drawing of the keyboard with each key's button |
 | Button remapping | One row per Switch button |
 | Latency & stutter | Receive buffer, Low-latency encoding, Disable A/V sync |
 | Display & language | Fullscreen on start, Visual rumble feedback, Language (Korean/English) |
@@ -259,7 +260,7 @@ You need a Switch 2 controller registered on that console (Joy-Con 2 or Switch 2
 2. Open **Settings → Controller** and press **Register Switch Wake**. The **!** next to it shows these steps with a drawing.
 3. Within 30 seconds, press the HOME Button on that controller. The console turns on and the row changes from **Not registered** to **Registered**.
 
-The signal is saved in the `/config` volume, so it survives restarts and works from every device.
+The signal is saved in the `bt` volume, so it survives restarts and works from every device.
 
 **Limits:** if the registered controller is on and connected at the same moment, the two can conflict, so wake the console while it is idle. The button also shows when the console is off or out of range, because the server cannot tell those apart from sleep; waking only works from sleep. After a wake the controller usually connects within 10 seconds. The controller's address never appears on the page, in logs, or in Diagnostics.
 
@@ -304,7 +305,7 @@ Changing the type restarts that seat waiting for registration: open **Change Gri
 
 - **Seats by themselves:** gamepads get 1P · 2P · 3P in the order they connect, and return to the same seat after a reconnect or a reload. A seat you pick yourself wins, and a seat link keeps its own seat. Two gamepads do not land on one seat by themselves: a gamepad that sat there automatically moves to a free one.
 - **Rumble on your turn:** only the gamepad on that seat rumbles.
-- **One gamepad, every seat:** turn on **Settings → Seats → Follow the Turn**. While the gamepad is idle it moves to the seat that rumbles. If a game moves it at the wrong time, the shortcut below moves it back.
+- **One gamepad, every seat:** turn on **Settings → Slots → Follow the Turn**. While the gamepad is idle it moves to the seat that rumbles. If a game moves it at the wrong time, the shortcut below moves it back.
 - **No touch to start:** press a gamepad button on the start screen (Chrome, Edge). Other browsers ask for one tap. Moonlight needs none.
 - **Limits:** one Bluetooth adapter on the server per seat. Identical gamepads in a browser are told apart by the order they connected. iPad Safari has no gamepad rumble: use [Moonlight](Moonlight) on an iPad. Follow the Turn depends on how a game rumbles, so it can differ from game to game.
 
