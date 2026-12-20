@@ -345,7 +345,7 @@ Without Tailscale, see [HTTPS and remote access](Installation#https-and-remote-a
 
 1. Set `TOKEN` on the server and open the page once with `?k=<token>` (you are the admin).
 2. **Settings → Share Links**: create a **Watch** link, or a **Play Seat 2** link if a second adapter is set up for seat 2.
-3. Send the friend the copied link. They see the game; with a seat link they play on that seat only, and they cannot change settings.
+3. Send the friend the copied link. They see the game; with a seat link they play on that seat only, and they cannot change settings or press the HOME and Capture Buttons (only the admin can).
 4. Delete the link when you are done. It disconnects them right away.
 
 ## Shortcuts and options
