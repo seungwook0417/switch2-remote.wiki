@@ -217,6 +217,16 @@ Quality, low-latency encoding, auto quality, controller type, and pairing are ke
 
 **Stats overlay** (settings home) shows live numbers every second: resolution, FPS, bitrate, decoder, RTT, jitter, buffer delay, packet loss, decode and display delay, freezes, dropped frames, NACK and PLI, buffer target and network type, input path and RTT, and A/V sync.
 
+The last two lines show where the delay comes from: the p50 (usual value) and p95 (spikes) of the last 60 seconds for each segment. A `—` means the browser does not report that value. Capture and encoding on the server are not included.
+
+| Segment | When it is high, look at |
+|---|---|
+| RTT, Input RTT | The network between your device and the server (Wi-Fi signal, cellular, VPN, relay) |
+| Jitter, Buffer | Uneven Wi-Fi or a busy network: use 5 GHz or a cable, or set **Receive buffer** to `40 ms` |
+| Decode, Dropped | Your device: pick a lower quality preset |
+
+Details: [Measuring latency](https://github.com/seungwook0417/switch2-remote/blob/main/docs/latency.md#where-the-delay-comes-from-p50-and-p95-per-segment).
+
 <img src="https://raw.githubusercontent.com/seungwook0417/switch2-remote/main/docs/images/stats-overlay.webp" alt="Stats overlay at the top left with five lines of live numbers over the game picture" width="640">
 
 ## Diagnostics and delay numbers
