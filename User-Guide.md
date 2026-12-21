@@ -103,7 +103,7 @@ It appears by itself on touch devices when no gamepad is connected and hides whe
 
 <img src="https://raw.githubusercontent.com/seungwook0417/switch2-remote/main/docs/images/wiki/fig-touch-controller.svg" alt="Slide a finger across the D-pad for eight directions, drag a stick, press several buttons at once, and hold Shake. Size and opacity are under Settings, On-screen controller." width="100%">
 
-- Multi-touch buttons, an 8-way D-pad you can slide across, two analog sticks, and a **Shake** button at the top center. Input is sent the moment you touch.
+- Multi-touch buttons, an 8-way D-pad you can slide across, two analog sticks, and a **Shake** button (a vibrating-phone icon) at the top center. Input is sent the moment you touch.
 - **Settings → On-screen controller** sets the size (70–140%, default 100%) and opacity (20–100%, default 60%). The slider screen keeps the pad visible while you adjust it.
 - **Edit Button Layout** on the same screen: drag a button, a stick, or the D-pad to move it, tap one to hide it or show it again, then press **Finish Editing** (or `Esc`). **Reset to Default** puts everything back. The layout is saved on this device, separately for landscape and portrait, and the on-screen controller and the keyboard send no input while you edit (a gamepad still does). With a keyboard: `Tab`, arrow keys, `Enter`.
 
@@ -165,7 +165,7 @@ The server decodes the Switch's HD Rumble and maps the low band to the strong mo
 
 ## Motion
 
-- **Shake** (a 6 Hz shake while held): `−` + `R3` or the DualSense touchpad click on a gamepad, the **Shake** button on the on-screen controller, or `M` on the keyboard.
+- **Shake** (a 6 Hz shake while held): `−` + `R3` or the DualSense touchpad click on a gamepad, the **Shake** button (vibrating-phone icon) on the on-screen controller, or `M` on the keyboard.
 - **Tilt control:** **Settings → Motion → Tilt device to control** (HTTPS, default off) sends the phone's or tablet's accelerometer and gyroscope as Pro Controller motion. **Calibrate zero** sets your current angle as level. On Android the screen locks to landscape while it is on; on iOS, turn on Orientation Lock in Control Center.
 - **Gamepad gyro:** in Chrome or Edge on a PC or Mac, **Settings → Motion → Connect gamepad gyro** reads the gyro of a DualSense, DualShock 4 or Switch Pro Controller and sends it to that gamepad's seat. Put the gamepad down for a second to set its zero point. iPad and iPhone browsers, Firefox and Chrome on Android cannot do this: on an iPad, connect with [Moonlight](Moonlight) to use the DualSense gyro.
 - Axis directions and sensitivity are still being tuned on real hardware; gamepad gyro is not yet checked with real controllers.
