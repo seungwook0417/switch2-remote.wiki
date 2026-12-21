@@ -55,7 +55,7 @@ x86-64 · arm64 이미지가 GitHub Container Registry에 올라가 있어 저�
 
    ```sh
    mkdir switch2-remote && cd switch2-remote
-   curl -fsSL -o compose.yml https://raw.githubusercontent.com/seungwook0417/switch2-remote/v0.6.1/compose.image.yml -o .env https://raw.githubusercontent.com/seungwook0417/switch2-remote/v0.6.1/.env.example
+   curl -fsSL -o compose.yml https://raw.githubusercontent.com/seungwook0417/switch2-remote/v0.7.0/compose.image.yml -o .env https://raw.githubusercontent.com/seungwook0417/switch2-remote/v0.7.0/.env.example
    ```
 
    **이렇게 보입니다:** 폴더에 `compose.yml`과 `.env`가 있습니다(`ls -a`).
@@ -163,7 +163,7 @@ curl -fsSL -o compose.yml https://raw.githubusercontent.com/seungwook0417/switch
 docker compose up -d
 ```
 
-이미지 태그는 릴리즈 번호(예: `0.6.1`)로 고정돼 있고 `latest`는 쓰지 않습니다. `.env`는 다시 받지 않습니다. 받으면 설정이 덮어써집니다. compose 파일은 Docker Compose 2.23.1 이상이 필요합니다(`docker compose version`으로 확인). 소스로 받았다면 `git pull` 뒤 위의 빌드 명령을 다시 실행합니다.
+이미지 태그는 릴리즈 번호(예: `0.7.0`)로 고정돼 있고 `latest`는 쓰지 않습니다. `.env`는 다시 받지 않습니다. 받으면 설정이 덮어써집니다. compose 파일은 Docker Compose 2.23.1 이상이 필요합니다(`docker compose version`으로 확인). 소스로 받았다면 `git pull` 뒤 위의 빌드 명령을 다시 실행합니다.
 
 Switch 주소와 설정은 `bt`, `config` 볼륨에 남으므로 업데이트해도 다시 페어링할 필요가 없습니다. `docker compose down -v`는 이 볼륨을 지우니 쓰지 마세요.
 
