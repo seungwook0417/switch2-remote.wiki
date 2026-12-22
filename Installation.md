@@ -55,7 +55,7 @@ Images for x86-64 and arm64 are published to the GitHub Container Registry, so t
 
    ```sh
    mkdir switch2-remote && cd switch2-remote
-   curl -fsSL -o compose.yml https://raw.githubusercontent.com/seungwook0417/switch2-remote/v0.7.0/compose.image.yml -o .env https://raw.githubusercontent.com/seungwook0417/switch2-remote/v0.7.0/.env.example
+   curl -fsSL -o compose.yml https://raw.githubusercontent.com/seungwook0417/switch2-remote/v0.7.1/compose.image.yml -o .env https://raw.githubusercontent.com/seungwook0417/switch2-remote/v0.7.1/.env.example
    ```
 
    **You should see** `compose.yml` and `.env` in the folder (`ls -a`).
@@ -163,7 +163,7 @@ curl -fsSL -o compose.yml https://raw.githubusercontent.com/seungwook0417/switch
 docker compose up -d
 ```
 
-The image tag is pinned to the release (for example `0.7.0`), never `latest`. Do not download `.env` again: that would overwrite your settings. The compose file needs Docker Compose 2.23.1 or newer (check with `docker compose version`). For a source checkout, `git pull` and run the build command above again.
+The image tag is pinned to the release (for example `0.7.1`), never `latest`. Do not download `.env` again: that would overwrite your settings. The compose file needs Docker Compose 2.23.1 or newer (check with `docker compose version`). For a source checkout, `git pull` and run the build command above again.
 
 The Switch address and the settings are kept in the `bt` and `config` volumes, so an update does not need pairing again. Do not run `docker compose down -v`: it deletes those volumes.
 
