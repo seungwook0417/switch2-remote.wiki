@@ -37,10 +37,10 @@ Both can be on at the same time.
 - **Low-latency video.** 1080p60 with audio, encoded with H.264 (Intel, AMD, or NVIDIA GPU, or the CPU) and Opus and played over WebRTC. On our own wired LAN setup the app measures about 10 ms of video delay and about 1 ms of input delay to the server ([how these are measured](https://github.com/seungwook0417/switch2-remote/blob/main/docs/latency.md)).
 - **A Bluetooth controller with no receiver.** The server emulates a Pro Controller or a sideways Joy-Con L/R with [NXBT](https://github.com/Brikwerk/nxbt). Up to 4 seats, one Bluetooth adapter per seat (experimental).
 - **A physical gamepad, the on-screen touch controller, or the keyboard.** Input goes over a WebRTC DataChannel (UDP) and falls back to a WebSocket by itself.
-- **Several gamepads.** Gamepads take 1P, 2P, 3P in the order they connect and keep their seat, only the gamepad on a seat rumbles, and one gamepad can follow the turn across seats. See [Multiple players](User-Guide#multiple-players).
+- **Several gamepads.** Gamepads take 1P, 2P, 3P in the order they connect and keep their seat, only the gamepad on a seat rumbles, and two gamepads can play for 3 or 4 people: each moves to its seat when the turn comes. See [Multiple players](User-Guide#multiple-players).
 - **Rumble and motion.** HD Rumble is passed on to gamepads and phones, shake has a button on every input, and tilt control uses the phone's sensors.
 - **A web app.** Fullscreen PWA in English and Korean. Nothing to install on the client; settings are kept in the browser.
-- **Made for poor networks.** It reconnects by itself, shows a mark when the network is unstable, and has a Controller Only mode that receives no video. Auto quality lowers the preset when packets are lost.
+- **Made for poor networks.** It reconnects by itself, shows a mark when the network is unstable, and has a Controller only mode that receives no video. Auto quality lowers the preset when packets are lost.
 - **Wake the Switch 2 from the page**, after a one-time registration with one of your Switch 2 controllers.
 - **Links for friends.** With an access token set, give a friend a link that only watches or one that plays a single seat. The server enforces both.
 - **Moonlight, if you prefer an app.** One line in `.env` adds a Moonlight host next to the browser; devices pair with a PIN. See [Moonlight](Moonlight).
@@ -51,7 +51,7 @@ Both can be on at the same time.
 
 | Playing on a phone | Settings |
 |---|---|
-| <img src="https://raw.githubusercontent.com/seungwook0417/switch2-remote/main/docs/images/play-phone-landscape.webp" alt="The Switch 2 HOME menu streamed to a phone in landscape, with the on-screen controller over the picture" width="420"> | <img src="https://raw.githubusercontent.com/seungwook0417/switch2-remote/main/docs/images/settings-home.webp" alt="Settings home in two columns: quick settings on the left, sections with their current values on the right" width="420"> |
+| <img src="https://raw.githubusercontent.com/seungwook0417/switch2-remote/main/docs/images/play-phone-landscape.webp" alt="The Switch 2 HOME menu streamed to a phone in landscape, with the on-screen controller over the picture" width="420"> | <img src="https://raw.githubusercontent.com/seungwook0417/switch2-remote/main/docs/images/settings-home.webp" alt="Settings first screen in two columns: quality, auto quality, video off, and reconnect on the left, four groups on the right" width="420"> |
 | **Stats overlay** | **Diagnostics** |
 | <img src="https://raw.githubusercontent.com/seungwook0417/switch2-remote/main/docs/images/stats-overlay.webp" alt="Stats overlay at the top left with resolution, frame rate, bitrate, delays, packet loss, and input round-trip time" width="420"> | <img src="https://raw.githubusercontent.com/seungwook0417/switch2-remote/main/docs/images/wiki/diagnostics.webp" alt="Diagnostics screen on a phone in portrait: every line marked OK, from capture device to version, with video delay and input delay in milliseconds" width="200"> |
 

@@ -41,7 +41,7 @@ Switch 2 옆에 서버를 꾸리고 폰·태블릿·PC에서 페이지를 여는
 |---|---|---|
 | Android Chrome | 됨 | 폰 진동(세기 고정) |
 | PC Chrome·Edge, macOS Safari | 됨 | — |
-| iPad Safari | 안 됨(WebKit에 `vibrationActuator` 없음) | 화면 진동 효과가 저절로 켜짐 |
+| iPad Safari | 안 됨(WebKit에 `vibrationActuator` 없음) | 진동을 화면에 표시가 저절로 켜짐 |
 
 iPad에서 DualSense를 쓰려면 iPadOS 14.5 이상이 필요합니다.
 
@@ -55,7 +55,7 @@ x86-64 · arm64 이미지가 GitHub Container Registry에 올라가 있어 저�
 
    ```sh
    mkdir switch2-remote && cd switch2-remote
-   curl -fsSL -o compose.yml https://raw.githubusercontent.com/seungwook0417/switch2-remote/v0.7.1/compose.image.yml -o .env https://raw.githubusercontent.com/seungwook0417/switch2-remote/v0.7.1/.env.example
+   curl -fsSL -o compose.yml https://raw.githubusercontent.com/seungwook0417/switch2-remote/v0.8.0/compose.image.yml -o .env https://raw.githubusercontent.com/seungwook0417/switch2-remote/v0.8.0/.env.example
    ```
 
    **이렇게 보입니다:** 폴더에 `compose.yml`과 `.env`가 있습니다(`ls -a`).
@@ -102,7 +102,7 @@ x86-64 · arm64 이미지가 GitHub Container Registry에 올라가 있어 저�
 2. 처음 실행하면 Pro 컨트롤러로 페어링을 기다립니다. Switch에 나타나면 **A**로 화면을 닫습니다.
 3. 그 뒤로 다시 시작하면 `bt` 볼륨에 저장된 Switch 주소로 저절로 다시 붙습니다.
 
-나중에 다시 페어링하려면 Switch에서 **컨트롤러 잡는 방법/순서 변경**을 열고 웹 앱의 **설정 → 컨트롤러 → 다시 페어링**을 누르거나, 한 번 이렇게 실행합니다.
+나중에 다시 페어링하려면 Switch에서 **컨트롤러 잡는 방법/순서 변경**을 열고 웹 앱의 **설정 → 스위치 연결 → 다시 페어링**을 누르거나, 한 번 이렇게 실행합니다.
 
 ```sh
 PAIR=1 docker compose up -d
@@ -132,7 +132,7 @@ Docker Compose는 같은 폴더의 `.env`를 읽습니다. 모든 값에 기본�
 | `ICE_USERNAME`, `ICE_PASSWORD` | (없음) | `ICE_URL`의 TURN 서버 계정. |
 | `PUBLIC_HOST` | (없음) | `8189/udp`를 포트포워딩할 때 공유기의 공인 IP나 DNS 이름. |
 | `COMPOSE_PROFILES` | (없음) | `moonlight`로 두면 Moonlight 호스트도 함께 시작. [Moonlight](Moonlight-ko) 참고 |
-| `TURN_FOLLOW` | (없음) | `1`이면 쉬는 Moonlight 패드 하나가 진동하는 자리로 자동 이동 |
+| `TURN_FOLLOW` | (켬) | `0`이면 쉬는 Moonlight 패드가 울리는 자리로 저절로 넘어가지 않음 |
 
 볼륨·포트까지 담은 전체 표는 [설정](https://github.com/seungwook0417/switch2-remote/blob/main/docs/configuration.ko.md#환경변수)에 있습니다.
 
@@ -152,7 +152,7 @@ docker compose up -d --build --remove-orphans
 
 ## Moonlight (선택)
 
-Moonlight 앱으로도 플레이하려면 `.env`에서 `COMPOSE_PROFILES=moonlight` 앞의 `#`을 지우고, `TOKEN`을 넣고, `docker compose up -d`를 실행합니다. 그다음 **[Moonlight](Moonlight-ko)**를 따라 앱에서 서버를 추가하고 **설정 → Moonlight 페어링**에 PIN을 넣습니다. 브라우저 접속은 그대로 함께 됩니다.
+Moonlight 앱으로도 플레이하려면 `.env`에서 `COMPOSE_PROFILES=moonlight` 앞의 `#`을 지우고, `TOKEN`을 넣고, `docker compose up -d`를 실행합니다. 그다음 **[Moonlight](Moonlight-ko)**를 따라 앱에서 서버를 추가하고 **설정 → 링크 공유 · Moonlight**에 PIN을 넣습니다. 브라우저 접속은 그대로 함께 됩니다.
 
 ## 업데이트
 
@@ -163,7 +163,7 @@ curl -fsSL -o compose.yml https://raw.githubusercontent.com/seungwook0417/switch
 docker compose up -d
 ```
 
-이미지 태그는 릴리즈 번호(예: `0.7.1`)로 고정돼 있고 `latest`는 쓰지 않습니다. `.env`는 다시 받지 않습니다. 받으면 설정이 덮어써집니다. compose 파일은 Docker Compose 2.23.1 이상이 필요합니다(`docker compose version`으로 확인). 소스로 받았다면 `git pull` 뒤 위의 빌드 명령을 다시 실행합니다.
+이미지 태그는 릴리즈 번호(예: `0.8.0`)로 고정돼 있고 `latest`는 쓰지 않습니다. `.env`는 다시 받지 않습니다. 받으면 설정이 덮어써집니다. compose 파일은 Docker Compose 2.23.1 이상이 필요합니다(`docker compose version`으로 확인). 소스로 받았다면 `git pull` 뒤 위의 빌드 명령을 다시 실행합니다.
 
 Switch 주소와 설정은 `bt`, `config` 볼륨에 남으므로 업데이트해도 다시 페어링할 필요가 없습니다. `docker compose down -v`는 이 볼륨을 지우니 쓰지 마세요.
 
@@ -200,7 +200,7 @@ tailnet 안의 어느 기기에서든 `https://<호스트>.<tailnet>.ts.net`을 
 | 스택이 돌고 있을 때 `nxbt check` 실패 | 어댑터와 캡처카드는 한 프로세스만 쓸 수 있습니다. 먼저 `docker compose down` |
 | 화면이 안 나옴 | 캡처카드를 USB 3 포트에 꽂으세요. `v4l2-ctl --list-devices`, `arecord -l`로 확인해 `VIDEO_DEVICE` / `AUDIO_DEVICE` 설정 |
 | 점검에서 VAAPI가 건너뜀으로 나오거나 영상이 끊김 | Intel VAAPI가 없으면 인코더가 NVENC나 CPU(x264)를 씁니다. 지금 쓰는 인코더는 **설정 → 진단**에 나옵니다. NVIDIA 설정과 CPU 인코딩의 한계는 [영상 인코더](https://github.com/seungwook0417/switch2-remote/blob/main/docs/configuration.ko.md#영상-인코더) 참고 |
-| Switch가 컨트롤러를 못 찾음 | 어댑터를 몇 미터 안에 두세요. **컨트롤러 잡는 방법/순서 변경**을 열고 **설정 → 컨트롤러 → 다시 페어링**(또는 `PAIR=1 docker compose up -d`) 뒤 **L+R** |
+| Switch가 컨트롤러를 못 찾음 | 어댑터를 몇 미터 안에 두세요. **컨트롤러 잡는 방법/순서 변경**을 열고 **설정 → 스위치 연결 → 다시 페어링**(또는 `PAIR=1 docker compose up -d`) 뒤 **L+R** |
 | 호스트의 다른 블루투스 기기가 끊김 | 정상입니다. `nxbt`가 어댑터를 독점합니다. 전용 어댑터나 호스트를 쓰세요 |
 | 패드가 안 잡힘 | HTTPS로 열고 패드 버튼을 눌러 깨우세요 |
 | 통계에 입력이 `UDP`가 아니라 `WS` | 방화벽이 호스트의 임시 UDP 포트를 막고 있습니다. 클라이언트와 호스트 사이 UDP를 허용하세요. 입력은 WebSocket으로도 됩니다 |

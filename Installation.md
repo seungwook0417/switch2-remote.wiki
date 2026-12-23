@@ -41,7 +41,7 @@ Any current browser plays the video. What else works depends on the browser and 
 |---|---|---|
 | Android Chrome | Yes | Phone vibration (fixed strength) |
 | PC Chrome or Edge, macOS Safari | Yes | — |
-| iPad Safari | No (WebKit has no `vibrationActuator`) | Visual rumble feedback turns on by itself |
+| iPad Safari | No (WebKit has no `vibrationActuator`) | Show rumble on screen turns on by itself |
 
 A DualSense on an iPad needs iPadOS 14.5 or later.
 
@@ -55,7 +55,7 @@ Images for x86-64 and arm64 are published to the GitHub Container Registry, so t
 
    ```sh
    mkdir switch2-remote && cd switch2-remote
-   curl -fsSL -o compose.yml https://raw.githubusercontent.com/seungwook0417/switch2-remote/v0.7.1/compose.image.yml -o .env https://raw.githubusercontent.com/seungwook0417/switch2-remote/v0.7.1/.env.example
+   curl -fsSL -o compose.yml https://raw.githubusercontent.com/seungwook0417/switch2-remote/v0.8.0/compose.image.yml -o .env https://raw.githubusercontent.com/seungwook0417/switch2-remote/v0.8.0/.env.example
    ```
 
    **You should see** `compose.yml` and `.env` in the folder (`ls -a`).
@@ -102,7 +102,7 @@ Images for x86-64 and arm64 are published to the GitHub Container Registry, so t
 2. The first start waits for pairing as a Pro Controller. When it shows up on the Switch, press **A** to close the screen.
 3. Later restarts reconnect by themselves, using the Switch address saved in the `bt` volume.
 
-To pair again later, open **Change Grip/Order** on the Switch and use **Settings → Controller → Re-pair** in the web app, or run this once:
+To pair again later, open **Change Grip/Order** on the Switch and use **Settings → Switch connection → Re-pair** in the web app, or run this once:
 
 ```sh
 PAIR=1 docker compose up -d
@@ -132,7 +132,7 @@ Docker Compose reads `.env` from the same folder. The `.env` you downloaded ([`.
 | `ICE_USERNAME`, `ICE_PASSWORD` | (unset) | Credentials for a TURN server in `ICE_URL`. |
 | `PUBLIC_HOST` | (unset) | Your router's public IP or DNS name when you forward `8189/udp`. |
 | `COMPOSE_PROFILES` | (unset) | `moonlight` also starts the Moonlight host. See [Moonlight](Moonlight) |
-| `TURN_FOLLOW` | (unset) | `1` lets one idle Moonlight gamepad move to the seat that rumbles |
+| `TURN_FOLLOW` | (on) | `0` stops an idle Moonlight gamepad from moving to its seat that rumbles |
 
 The full table, with volumes and ports, is in [Configuration](https://github.com/seungwook0417/switch2-remote/blob/main/docs/configuration.md#environment-variables).
 
@@ -152,7 +152,7 @@ The `.env` file and the pairing steps are the same.
 
 ## Moonlight (optional)
 
-To also play from the Moonlight app, remove the `#` in front of `COMPOSE_PROFILES=moonlight` in `.env`, set `TOKEN`, and run `docker compose up -d`. Then follow **[Moonlight](Moonlight)**: add the server in the app and enter its PIN under **Settings → Moonlight Pairing**. The browser keeps working next to it.
+To also play from the Moonlight app, remove the `#` in front of `COMPOSE_PROFILES=moonlight` in `.env`, set `TOKEN`, and run `docker compose up -d`. Then follow **[Moonlight](Moonlight)**: add the server in the app and enter its PIN under **Settings → Share links · Moonlight**. The browser keeps working next to it.
 
 ## Update
 
@@ -163,7 +163,7 @@ curl -fsSL -o compose.yml https://raw.githubusercontent.com/seungwook0417/switch
 docker compose up -d
 ```
 
-The image tag is pinned to the release (for example `0.7.1`), never `latest`. Do not download `.env` again: that would overwrite your settings. The compose file needs Docker Compose 2.23.1 or newer (check with `docker compose version`). For a source checkout, `git pull` and run the build command above again.
+The image tag is pinned to the release (for example `0.8.0`), never `latest`. Do not download `.env` again: that would overwrite your settings. The compose file needs Docker Compose 2.23.1 or newer (check with `docker compose version`). For a source checkout, `git pull` and run the build command above again.
 
 The Switch address and the settings are kept in the `bt` and `config` volumes, so an update does not need pairing again. Do not run `docker compose down -v`: it deletes those volumes.
 
@@ -200,7 +200,7 @@ Start with `docker compose run --rm nxbt check` before the first start, and **Se
 | `nxbt check` fails while the stack is running | The adapter and the capture card can only be used by one process. Run `docker compose down` first |
 | No picture | Plug the capture card into a USB 3 port. Check `v4l2-ctl --list-devices` and `arecord -l` and set `VIDEO_DEVICE` / `AUDIO_DEVICE` |
 | Check says VAAPI is skipped, or the video stutters | Without Intel VAAPI the encoder uses NVENC or the CPU (x264). **Settings → Diagnostics** shows the encoder in use. For NVIDIA setup and CPU limits see [Video Encoder](https://github.com/seungwook0417/switch2-remote/blob/main/docs/configuration.md#video-encoder) |
-| The Switch does not see the controller | Keep the adapter within a few meters. Open **Change Grip/Order**, then **Settings → Controller → Re-pair** (or `PAIR=1 docker compose up -d`), and press **L+R** |
+| The Switch does not see the controller | Keep the adapter within a few meters. Open **Change Grip/Order**, then **Settings → Switch connection → Re-pair** (or `PAIR=1 docker compose up -d`), and press **L+R** |
 | Other Bluetooth devices on the host disconnect | Expected: `nxbt` takes the adapter over. Use a dedicated adapter or host |
 | Gamepad not detected | Open the page over HTTPS and press a button on the gamepad to wake it |
 | Stats show input `WS` instead of `UDP` | A firewall blocks UDP to the host's ephemeral ports. Allow UDP between client and host. Input still works over the WebSocket |
