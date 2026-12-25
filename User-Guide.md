@@ -283,7 +283,7 @@ Only when the server has `TOKEN` set and you opened the page with it (you are th
 | Link | Can | Cannot |
 |---|---|---|
 | **Watch** | See and hear the game | Send input, take a seat, change settings |
-| **Play 1P** to **Play 4P** | See and hear, play on that seat | Play on other seats, change settings |
+| **Play 1P** to **Play 4P** | See and hear, play on that seat | Play on other seats, the HOME and Capture Buttons, change settings |
 
 <img src="https://raw.githubusercontent.com/seungwook0417/switch2-remote/main/docs/images/wiki/share-links.webp" alt="Share links · Moonlight screen with Watch, Play 2P, and Play 3P links on the left and Moonlight paired devices on the right" width="640">
 
@@ -373,6 +373,12 @@ Without Tailscale, see [HTTPS and remote access](Installation#https-and-remote-a
 
 **Do I need to modify the Switch or install anything on it?**
 No. Video comes from HDMI through a capture card and input arrives as an ordinary Bluetooth controller.
+
+**Could my account or console be banned?**
+It does not modify the console firmware or games, so nothing on the Switch changes. However, the server emulates a Nintendo controller over Bluetooth and is not authorized by Nintendo. We cannot know how Nintendo may judge this and do not guarantee safety; use your own judgment, especially for online play.
+
+**How much does it cost?**
+The software is free. Apart from your Switch 2 and dock, what you may need to buy is an HDMI capture card, a Bluetooth adapter (one per seat, see [What you need](Installation#what-you-need)), and an always-on Linux PC if you do not already have one.
 
 <img src="https://raw.githubusercontent.com/seungwook0417/switch2-remote/main/docs/images/wiki/fig-troubleshooting.svg" alt="Start with Settings, Diagnostics. Then match the symptom: no picture, the Switch does not see the controller, gamepad not detected, input says WS, audio slightly off, or the check fails while running, each with its fix." width="100%">
 

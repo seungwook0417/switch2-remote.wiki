@@ -34,7 +34,7 @@ Both can be on at the same time.
 
 ## Features
 
-- **Low-latency video.** 1080p60 with audio, encoded with H.264 (Intel, AMD, or NVIDIA GPU, or the CPU) and Opus and played over WebRTC. On our own wired LAN setup the app measures about 10 ms of video delay and about 1 ms of input delay to the server ([how these are measured](https://github.com/seungwook0417/switch2-remote/blob/main/docs/latency.md)).
+- **Low-latency video.** 1080p60 with audio, encoded with H.264 (Intel, AMD, or NVIDIA GPU, or the CPU) and Opus and played over WebRTC. On our own wired LAN setup the app measures about 10 ms on the video network-and-decode leg and about 1 ms of input delay to the server; capture, encoding, and the display are left out, and end-to-end (glass-to-glass) delay has not been measured yet ([how these are measured](https://github.com/seungwook0417/switch2-remote/blob/main/docs/latency.md)).
 - **A Bluetooth controller with no receiver.** The server emulates a Pro Controller or a sideways Joy-Con L/R with [NXBT](https://github.com/Brikwerk/nxbt). Up to 4 seats, one Bluetooth adapter per seat (experimental).
 - **A physical gamepad, the on-screen touch controller, or the keyboard.** Input goes over a WebRTC DataChannel (UDP) and falls back to a WebSocket by itself.
 - **Several gamepads.** Gamepads take 1P, 2P, 3P in the order they connect and keep their seat, only the gamepad on a seat rumbles, and two gamepads can play for 3 or 4 people: each moves to its seat when the turn comes. See [Multiple players](User-Guide#multiple-players).

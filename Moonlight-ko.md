@@ -9,7 +9,7 @@
 ## 브라우저와 Moonlight
 
 - **브라우저:** 설치할 것이 없습니다. 터치 컨트롤러, 키보드, HD 진동, 친구용 관전 · 자리 링크가 됩니다. 여기서 시작하세요: [사용 설명서](User-Guide-ko#브라우저로-플레이).
-- **Moonlight:** Windows, macOS, Linux, Android, iOS, Apple TV, Steam Deck용 네이티브 앱입니다. 실물 패드로 하고 앱이 편할 때 고릅니다. LAN에서 한 번 잰 결과로는 브라우저보다 화면이 약 55ms 먼저 나왔습니다(22회 중앙값, 상대 비교).
+- **Moonlight:** Windows, macOS, Linux, Android, iOS, Apple TV, Steam Deck용 네이티브 앱입니다. 실물 패드로 하고 앱이 편할 때 고릅니다. LAN에서 한 번 잰 결과로는 브라우저보다 화면이 약 55ms 먼저 나왔습니다(22회 중앙값, PC 한 대에서 잰 상대 비교이며 `wolf`가 다시 인코딩하던 때의 값).
 - **둘을 함께** 켜 둘 수 있고, 둘 다 같은 Switch 2를 조작합니다. 설정, 스위치와의 페어링, 스위치 깨우기는 브라우저에서 합니다.
 
 <img src="https://raw.githubusercontent.com/seungwook0417/switch2-remote/main/docs/images/wiki/fig-moonlight.ko.svg" alt="네 단계: compose 프로필 moonlight를 켜고, Moonlight 앱에서 호스트를 추가하면 PIN 4자리가 나오고, 설정 → 링크 공유 · Moonlight에 PIN을 넣은 뒤, 앱 Switch 2를 시작합니다. 아래는 Moonlight 앱에서 wolf, moonlight-bridge, nxbt를 거쳐 Switch 2로 가는 경로." width="100%">

@@ -283,7 +283,7 @@ Switch 2는 등록된 컨트롤러가 보내는 블루투스 LE 신호로 깨어
 | 링크 | 할 수 있음 | 할 수 없음 |
 |---|---|---|
 | **관전** | 화면 보고 소리 듣기 | 입력, 자리 차지, 설정 변경 |
-| **1P~4P 조작** | 보고 듣기, 그 자리 조작 | 다른 자리 조작, 설정 변경 |
+| **1P~4P 조작** | 보고 듣기, 그 자리 조작 | 다른 자리 조작, HOME · 캡처 버튼, 설정 변경 |
 
 <img src="https://raw.githubusercontent.com/seungwook0417/switch2-remote/main/docs/images/wiki/share-links.ko.webp" alt="링크 공유 · Moonlight 화면: 왼쪽에 관전 · 2P · 3P 링크, 오른쪽에 Moonlight 페어링된 기기" width="640">
 
@@ -373,6 +373,12 @@ Tailscale 없이는 [HTTPS와 원격 접속](Installation-ko#https와-원격-접
 
 **Switch를 개조하거나 뭔가 설치해야 하나요?**
 아니요. 영상은 HDMI를 캡처카드로 받고, 입력은 평범한 블루투스 컨트롤러로 들어갑니다.
+
+**계정이나 본체가 제재될 수 있나요?**
+본체 펌웨어와 게임은 바꾸지 않지만, 서버가 블루투스로 닌텐도 컨트롤러를 흉내 내는 방식이고 닌텐도가 승인한 방법이 아닙니다. 닌텐도가 어떻게 판단할지 알 수 없으므로 안전을 보장하지 않으며, 특히 온라인 플레이는 스스로 판단해야 합니다.
+
+**비용은 얼마나 드나요?**
+프로그램은 무료입니다. Switch 2와 독 외에 새로 사야 할 수 있는 것은 HDMI 캡처카드, 블루투스 어댑터(자리마다 하나, [준비물](Installation-ko#준비물) 참고), 그리고 이미 없다면 늘 켜 둘 리눅스 PC입니다.
 
 <img src="https://raw.githubusercontent.com/seungwook0417/switch2-remote/main/docs/images/wiki/fig-troubleshooting.ko.svg" alt="설정 → 진단부터 엽니다. 그다음 증상에 맞춰: 화면이 안 나옴, Switch가 컨트롤러를 못 찾음, 패드가 안 잡힘, 입력이 WS, 소리가 조금 어긋남, 실행 중 점검 실패, 각각의 해결법." width="100%">
 

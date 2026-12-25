@@ -34,7 +34,7 @@ Switch는 휴대용 기기지만 한 대뿐입니다. 집의 독에 두면 어�
 
 ## 특징
 
-- **저지연 영상.** 1080p60 영상과 소리를 H.264(Intel · AMD · NVIDIA GPU 또는 CPU)와 Opus로 인코딩해 WebRTC로 재생합니다. 유선 LAN인 저희 환경에서 앱이 잰 값은 영상 지연 약 10 ms, 서버까지 입력 지연 약 1 ms입니다([재는 방법](https://github.com/seungwook0417/switch2-remote/blob/main/docs/latency.ko.md)).
+- **저지연 영상.** 1080p60 영상과 소리를 H.264(Intel · AMD · NVIDIA GPU 또는 CPU)와 Opus로 인코딩해 WebRTC로 재생합니다. 유선 LAN인 저희 환경에서 앱이 잰 네트워크·디코드 구간 영상 지연은 약 10 ms, 서버까지 입력 지연은 약 1 ms입니다. 캡처, 인코딩, 화면 표시는 빠져 있고, 화면 끝까지의 전체 지연은 아직 재지 않았습니다([재는 방법](https://github.com/seungwook0417/switch2-remote/blob/main/docs/latency.ko.md)).
 - **수신기 없는 블루투스 컨트롤러.** 서버가 [NXBT](https://github.com/Brikwerk/nxbt)로 Pro 컨트롤러나 가로로 쥔 Joy-Con L/R을 흉내 냅니다. 블루투스 어댑터 하나에 자리 하나, 최대 4명(실험적).
 - **실물 패드, 화면 터치 컨트롤러, 키보드.** 입력은 WebRTC DataChannel(UDP)로 가고, 막히면 스스로 WebSocket으로 넘어갑니다.
 - **패드 여러 개.** 패드는 붙는 순서대로 1P · 2P · 3P 를 받고 그 자리를 기억합니다. 진동은 그 자리의 패드만 울리고, 패드 2개로 3~4명이 번갈아 할 때는 패드가 차례를 따라 맡은 자리로 옮겨 갑니다. [여러 명 플레이](User-Guide-ko#여러-명-플레이) 참고.

@@ -9,7 +9,7 @@ Play from the [Moonlight](https://moonlight-stream.org) app instead of a browser
 ## Browser or Moonlight?
 
 - **Browser:** nothing to install. Touch controller, keyboard, HD rumble, and watch and seat links for friends. Start here: [User Guide](User-Guide#play-in-a-browser).
-- **Moonlight:** a native app for Windows, macOS, Linux, Android, iOS, Apple TV, and Steam Deck. Pick it when you play with a physical gamepad and prefer an app. In our one test on a LAN, its picture came about 55 ms earlier than the browser's (median of 22 runs, relative only).
+- **Moonlight:** a native app for Windows, macOS, Linux, Android, iOS, Apple TV, and Steam Deck. Pick it when you play with a physical gamepad and prefer an app. In our one test on a LAN, its picture came about 55 ms earlier than the browser's (median of 22 runs, relative comparison on one PC while `wolf` still re-encoded the video).
 - **Both** can be on at the same time, and both drive the same Switch 2. Settings, pairing with the Switch, and Wake Switch stay in the browser.
 
 <img src="https://raw.githubusercontent.com/seungwook0417/switch2-remote/main/docs/images/wiki/fig-moonlight.svg" alt="Four steps: turn on the compose profile moonlight, add the host in the Moonlight app, which shows a 4-digit PIN, enter the PIN in Settings, Share links · Moonlight, then start the app Switch 2. Below, the path from the Moonlight app through wolf, moonlight-bridge and nxbt to the Switch 2." width="100%">
